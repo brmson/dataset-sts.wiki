@@ -100,7 +100,7 @@ So far, we have shown that:
   * Small regular dropout doesn't seem harmful
   * Very high bayes dropout seems bad
 
-Computing statistics:
+Computing statistics (TODO bonferroni coefficients when comparing):
 
 ```
 def stat(r):
