@@ -7,7 +7,10 @@ and investigating that.
 Ubuntu dataset
 --------------
 
-We do not see instability with the Ubuntu dataset!
+We do not see a very large variance with the Ubuntu dataset!
+
+(Still enough to have statistical considerations enter comparisons between
+similar-performing systems, though.)
 
 very small model:
 
@@ -145,8 +148,8 @@ Epoch 4/32
 wang dataset
 ------------
 
-These are old experiments with dropout only partially applied, but it shouldn't
-influence these results.
+Old Keras experiments with dropout partially applied, but it shouldn't
+influence relative differences between these results.
 
 The initial attn1511 implementation, 64 runs:
 
@@ -320,6 +323,17 @@ Val Accuracy: raw 0.826321 (y=0 0.984649, y=1 0.121951), bal 0.553300
 Val MRR: 0.873590
 ```
 
+### New Keras
+
+64x RNN with binary_crossentropy loss (bounded 0,1 predictions will make it easier
+to compute per-sample variances):
+
+```
+10675999.arien.ics.muni.cz.aw_1rnnd0_lbc etc.
+[0.862821, 0.877875, 0.882198, 0.850040, 0.851026, 0.863150, 0.873706, 0.860769, 0.848681, 0.851474, 0.847326, 0.854231, 0.838462, 0.855748, 0.880962, 0.866597, 0.879359, 0.887436, 0.878246, 0.843462, 0.881685, 0.875442, 0.856410, 0.850414, 0.886154, 0.874359, 0.866630, 0.862051, 0.861709, 0.839524, 0.859134, 0.876703, 0.858132, 0.877179, 0.841931, 0.860952, 0.844017, 0.861951, 0.872977, 0.858065, 0.851874, 0.846325, 0.846044, 0.831757, 0.850962, 0.855275, 0.856581, 0.857040, 0.839744, 0.860073, 0.847051, 0.838205, 0.857179, 0.852051, 0.876282, 0.859121, 0.865128, 0.884951, 0.871429, 0.892051, 0.885425, 0.853746, 0.861795, 0.854231, ]
+```
+
+
 yodaqa-curatedv2 dataset
 ------------------------
 
@@ -465,42 +479,6 @@ Val MRR: 0.527090
 
 With dropout fully fixed... (and not applied at all :)
 
-RNN:
-
-```
-==> 10658668.arien.ics.muni.cz.ay_1rnnd0 <==
-20000/20000 [==============================] - 183s - loss: 0.0599 - val_loss: 0.4257                                       val mrr 0.258471
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.955101 (y=0 0.998112, y=1 0.201760), bal 0.599936
-Train MRR: 0.548954  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.943091 (y=0 0.998827, y=1 0.001239), bal 0.500033
-Val MRR: 0.307231
-
-==> 10658669.arien.ics.muni.cz.ay_1rnnd0 <==
-15256/15256 [==============================] - 150s - loss: 0.0247 - val_loss: 0.4625                                       val mrr 0.266685
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.990906 (y=0 0.997523, y=1 0.875000), bal 0.936261
-Train MRR: 0.955644  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.921698 (y=0 0.973235, y=1 0.050805), bal 0.512020
-Val MRR: 0.322597
-
-==> 10658670.arien.ics.muni.cz.ay_1rnnd0 <==
-15256/15256 [==============================] - 150s - loss: 0.0833 - val_loss: 0.4153                                       val mrr 0.316059
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.957690 (y=0 0.998233, y=1 0.247573), bal 0.622903
-Train MRR: 0.616726  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.940044 (y=0 0.995160, y=1 0.008674), bal 0.501917
-Val MRR: 0.347030
-
-==> 10658671.arien.ics.muni.cz.ay_1rnnd0 <==
-15256/15256 [==============================] - 149s - loss: 0.0864 - val_loss: 0.3491                                       val mrr 0.280607
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.951545 (y=0 0.999896, y=1 0.104672), bal 0.552284
-Train MRR: 0.531235  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.944129 (y=0 1.000000, y=1 0.000000), bal 0.500000
-Val MRR: 0.309661
-```
-
 attn1511:
 
 ```
@@ -539,46 +517,80 @@ Val MRR: 0.483179
 
 (attn1511 could apparently make do with some dropout after all).
 
+RNN:
+
+```
+==> 10658668.arien.ics.muni.cz.ay_1rnnd0 <==
+20000/20000 [==============================] - 183s - loss: 0.0599 - val_loss: 0.4257                                       val mrr 0.258471
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.955101 (y=0 0.998112, y=1 0.201760), bal 0.599936
+Train MRR: 0.548954  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.943091 (y=0 0.998827, y=1 0.001239), bal 0.500033
+Val MRR: 0.307231
+
+==> 10658669.arien.ics.muni.cz.ay_1rnnd0 <==
+15256/15256 [==============================] - 150s - loss: 0.0247 - val_loss: 0.4625                                       val mrr 0.266685
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.990906 (y=0 0.997523, y=1 0.875000), bal 0.936261
+Train MRR: 0.955644  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.921698 (y=0 0.973235, y=1 0.050805), bal 0.512020
+Val MRR: 0.322597
+
+==> 10658670.arien.ics.muni.cz.ay_1rnnd0 <==
+15256/15256 [==============================] - 150s - loss: 0.0833 - val_loss: 0.4153                                       val mrr 0.316059
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.957690 (y=0 0.998233, y=1 0.247573), bal 0.622903
+Train MRR: 0.616726  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.940044 (y=0 0.995160, y=1 0.008674), bal 0.501917
+Val MRR: 0.347030
+
+==> 10658671.arien.ics.muni.cz.ay_1rnnd0 <==
+15256/15256 [==============================] - 149s - loss: 0.0864 - val_loss: 0.3491                                       val mrr 0.280607
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.951545 (y=0 0.999896, y=1 0.104672), bal 0.552284
+Train MRR: 0.531235  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.944129 (y=0 1.000000, y=1 0.000000), bal 0.500000
+Val MRR: 0.309661
+```
+
+64x RNN with binary_crossentropy loss (bounded 0,1 predictions will make it easier
+to compute per-sample variances):
+
+```
+10675927.arien.ics.muni.cz.ay_1rnnd0_lbc etc.
+[0.333701, 0.326125, 0.336284, 0.345328, 0.339932, 0.299496, 0.308057, 0.294640, 0.371689, 0.358677, 0.316229, 0.351746, 0.389020, 0.344435, 0.319640, 0.335084, 0.350999, 0.344522, 0.330878, 0.316592, 0.392825, 0.325323, 0.376527, 0.350433, 0.353456, 0.291590, 0.317691, 0.352287, 0.365691, 0.307232, 0.327808, 0.327562, 0.358058, 0.371684, 0.373486, 0.341047, 0.339725, 0.340547, 0.334846, 0.342750, 0.291530, 0.323766, 0.334265, 0.358144, 0.341592, 0.343868, 0.310702, 0.326541, 0.319661, 0.339354, 0.299108, 0.331717, 0.310318, 0.362667, 0.327149, 0.355891, 0.305087, 0.359355, 0.357987, 0.331698, 0.316316, 0.347250, 0.334750, 0.308903, ]
+```
+
+Observation: Disregarding number of pairs, the number of questions (on which
+MRR is measured) is actually pretty small on the val set (88)!
+
+32x RNN with binary_crossentropy loss, using large2470-val for validation (MRR
+computed from 333 questions):
+
+```
+10676451.arien.ics.muni.cz.ayl_1rnnd0_lbc etc.
+[0.354874, 0.318208, 0.317254, 0.393136, 0.326733, 0.371319, 0.338579, 0.367860, 0.343624, 0.375447, 0.349652, 0.365866, 0.336435, 0.345256, 0.341385, 0.357561, 0.353628, 0.344108, 0.324256, 0.351309, 0.369522, 0.348427, 0.334746, 0.354037, 0.362202, 0.356219, 0.363204, 0.348845, 0.366015, 0.359293, 0.337874, 0.330425, ]
+```
+
+Ok, that didn't help.  Not so surprising given the per-pair accuracy reported
+above also fluctuating.
+
+Observation: Tiny changes in rank may transfer to huge changes in MRR near the top.
+What if we try to alleviate this by looking at hard questions with many alternatives
+only?
+
+32x RNN with binary_crossentropy loss, using large2470-val for validation, but only
+questions with 100 or more pairs (MRR computed from ~230 questions):
+
+```
+10676483.arien.ics.muni.cz.ayl_1rnnd0_lbc_mq100 etc.
+[0.261798, 0.250904, 0.254477, 0.226031, 0.243203, 0.254298, 0.296402, 0.225364, 0.254544, 0.270242, 0.225916, 0.247560, 0.250359, 0.256854, 0.245027, 0.234488, 0.246186, 0.265761, 0.259943, 0.267567, 0.247762, 0.277862, 0.259452, 0.268017, 0.264453, 0.218607, 0.239640, 0.244359, 0.243594, 0.302583, 0.265366, 0.240797, ]
+```
+
 yodaqa-large2470 dataset
 ------------------------
 
 New Keras only...
-
-RNN:
-
-```
-==> 10658681.arien.ics.muni.cz.al_1rnnd0 <==
-45136/45136 [==============================] - 453s - loss: 0.0877 - val_loss: 0.2444                                       val mrr 0.390329
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.940995 (y=0 0.999663, y=1 0.085921), bal 0.542792
-Train MRR: 0.485474  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.940576 (y=0 0.999326, y=1 0.022214), bal 0.510770
-Val MRR: 0.428687
-
-==> 10658682.arien.ics.muni.cz.al_1rnnd0 <==
-45136/45136 [==============================] - 456s - loss: 0.0843 - val_loss: 0.3327                                       val mrr 0.404100
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.944163 (y=0 0.997751, y=1 0.163130), bal 0.580440
-Train MRR: 0.474562  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.935686 (y=0 0.993208, y=1 0.036521), bal 0.514864
-Val MRR: 0.426952
-
-==> 10658683.arien.ics.muni.cz.al_1rnnd0 <==
-45136/45136 [==============================] - 457s - loss: 0.2585 - val_loss: 0.2296                                       val mrr 0.076974
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.984790 (y=0 0.995857, y=1 0.823499), bal 0.909678
-Train MRR: 0.926491  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.923213 (y=0 0.972157, y=1 0.158133), bal 0.565145
-Val MRR: 0.402299
-
-==> 10658684.arien.ics.muni.cz.al_1rnnd0 <==
-45136/45136 [==============================] - 451s - loss: 0.0227 - val_loss: 0.3588                                       val mrr 0.403606
-Predict&Eval (best epoch)
-Train Accuracy: raw 0.993808 (y=0 0.998621, y=1 0.923654), bal 0.961138
-Train MRR: 0.974894  (on training set, y=0 may be subsampled!)
-Val Accuracy: raw 0.927174 (y=0 0.976877, y=1 0.150226), bal 0.563552
-Val MRR: 0.414855
-```
 
 attn1511:
 
@@ -616,11 +628,57 @@ Val Accuracy: raw 0.907140 (y=0 0.960909, y=1 0.066642), bal 0.513775
 Val MRR: 0.445978
 ```
 
+RNN:
+
+```
+==> 10658681.arien.ics.muni.cz.al_1rnnd0 <==
+45136/45136 [==============================] - 453s - loss: 0.0877 - val_loss: 0.2444                                       val mrr 0.390329
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.940995 (y=0 0.999663, y=1 0.085921), bal 0.542792
+Train MRR: 0.485474  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.940576 (y=0 0.999326, y=1 0.022214), bal 0.510770
+Val MRR: 0.428687
+
+==> 10658682.arien.ics.muni.cz.al_1rnnd0 <==
+45136/45136 [==============================] - 456s - loss: 0.0843 - val_loss: 0.3327                                       val mrr 0.404100
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.944163 (y=0 0.997751, y=1 0.163130), bal 0.580440
+Train MRR: 0.474562  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.935686 (y=0 0.993208, y=1 0.036521), bal 0.514864
+Val MRR: 0.426952
+
+==> 10658683.arien.ics.muni.cz.al_1rnnd0 <==
+45136/45136 [==============================] - 457s - loss: 0.2585 - val_loss: 0.2296                                       val mrr 0.076974
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.984790 (y=0 0.995857, y=1 0.823499), bal 0.909678
+Train MRR: 0.926491  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.923213 (y=0 0.972157, y=1 0.158133), bal 0.565145
+Val MRR: 0.402299
+
+==> 10658684.arien.ics.muni.cz.al_1rnnd0 <==
+45136/45136 [==============================] - 451s - loss: 0.0227 - val_loss: 0.3588                                       val mrr 0.403606
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.993808 (y=0 0.998621, y=1 0.923654), bal 0.961138
+Train MRR: 0.974894  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.927174 (y=0 0.976877, y=1 0.150226), bal 0.563552
+Val MRR: 0.414855
+```
+
+8x RNN with binary_crossentropy loss (bounded 0,1 predictions will make it easier
+to compute per-sample variances):
+
+```
+10676209.arien.ics.muni.cz.al_1rnnd0_lbc etc.
+[0.423496, 0.396040, 0.409522, 0.437343, 0.417056, 0.421266, 0.417228, 0.417645, ]
+```
+
 Ideas
 -----
 
-  * Are the y's too wild-swinging with ranknet?  Try with binary crossentropy.  That will also make it easier to do per-pair correlations.
-    (wip)
   * Are some questions more variable than others?  Per-question RR variability.
-  * MRR measure problem due to different list sizes?  Try filtering questions with less than 10 answers.
+
+  * Maybe the validation performance is bound to train performance because we
+    sometimes tend to overfit too drastically - finer epochs could enable us
+    to catch a non-overfit state more reliably.  Try with a lot smaller
+    epoch_fract.
     (wip)
