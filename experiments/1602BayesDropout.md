@@ -103,7 +103,9 @@ So far, we have shown that:
 To (dis)prove hypothesis, we need this other information:
 
   * 8x Zero variant (i0d0)
+    (wip)
   * 8x Normal dropout variant
+    (wip)
   * 8x 1rnn ay_rnn_i0012d001214
   * Ideally, random search for optimal parameters
 

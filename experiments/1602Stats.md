@@ -615,3 +615,12 @@ Train MRR: 0.472865  (on training set, y=0 may be subsampled!)
 Val Accuracy: raw 0.907140 (y=0 0.960909, y=1 0.066642), bal 0.513775
 Val MRR: 0.445978
 ```
+
+Ideas
+-----
+
+  * Are the y's too wild-swinging with ranknet?  Try with binary crossentropy.  That will also make it easier to do per-pair correlations.
+    (wip)
+  * Are some questions more variable than others?  Per-question RR variability.
+  * MRR measure problem due to different list sizes?  Try filtering questions with less than 10 answers.
+    (wip)
