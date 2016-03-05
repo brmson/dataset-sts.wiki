@@ -325,6 +325,76 @@ Val MRR: 0.873590
 
 ### New Keras
 
+Fixed dropout.
+
+8x RNN, no dropout:
+
+```
+==> 10676221.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 69s - loss: 0.1286 - val_loss: 0.7957                                        val mrr 0.840147
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.898721 (y=0 0.997924, y=1 0.101774), bal 0.549849
+Train MRR: 0.858744  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.817368 (y=0 1.000000, y=1 0.004878), bal 0.502439
+Val MRR: 0.841589
+
+==> 10676222.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 71s - loss: 0.1056 - val_loss: 0.7168                                        val mrr 0.830769
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.938667 (y=0 0.986385, y=1 0.555321), bal 0.770853
+Train MRR: 0.902393  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.826321 (y=0 1.000000, y=1 0.053659), bal 0.526829
+Val MRR: 0.864377
+
+==> 10676223.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 70s - loss: 0.1112 - val_loss: 0.7239                                        val mrr 0.843706
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.931188 (y=0 0.988251, y=1 0.472762), bal 0.730507
+Train MRR: 0.899470  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.838854 (y=0 0.994518, y=1 0.146341), bal 0.570430
+Val MRR: 0.862564
+
+==> 10676224.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 70s - loss: 0.1123 - val_loss: 0.9993                                        val mrr 0.806300
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.916439 (y=0 0.992115, y=1 0.308488), bal 0.650302
+Train MRR: 0.869931  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.820054 (y=0 1.000000, y=1 0.019512), bal 0.509756
+Val MRR: 0.869369
+
+==> 10676225.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 70s - loss: 0.0953 - val_loss: 0.8608                                        val mrr 0.803138
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.952084 (y=0 0.987962, y=1 0.663851), bal 0.825907
+Train MRR: 0.930117  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.836168 (y=0 0.990132, y=1 0.151220), bal 0.570676
+Val MRR: 0.880000
+
+==> 10676226.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 71s - loss: 0.1255 - val_loss: 0.6021                                        val mrr 0.827115
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.925882 (y=0 0.968828, y=1 0.580870), bal 0.774849
+Train MRR: 0.871155  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.835273 (y=0 0.987939, y=1 0.156098), bal 0.572018
+Val MRR: 0.867366
+
+==> 10676227.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 70s - loss: 0.1020 - val_loss: 0.6699                                        val mrr 0.789890
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.926793 (y=0 0.993692, y=1 0.389358), bal 0.691525
+Train MRR: 0.908831  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.826321 (y=0 1.000000, y=1 0.053659), bal 0.526829
+Val MRR: 0.884359
+
+==> 10676228.arien.ics.muni.cz.aw_1rnn_i0d0 <==
+10695/10695 [==============================] - 70s - loss: 0.1326 - val_loss: 0.6723                                        val mrr 0.784615
+Predict&Eval (best epoch)
+Train Accuracy: raw 0.926419 (y=0 0.967777, y=1 0.594172), bal 0.780974
+Train MRR: 0.862070  (on training set, y=0 may be subsampled!)
+Val Accuracy: raw 0.835273 (y=0 0.980263, y=1 0.190244), bal 0.585254
+Val MRR: 0.851474
+```
+
 64x RNN with binary_crossentropy loss (bounded 0,1 predictions will make it easier
 to compute per-sample variances):
 
@@ -517,7 +587,7 @@ Val MRR: 0.483179
 
 (attn1511 could apparently make do with some dropout after all).
 
-RNN:
+4x RNN (for more, see the 1602BayesianDropout experiments):
 
 ```
 ==> 10658668.arien.ics.muni.cz.ay_1rnnd0 <==

@@ -100,14 +100,49 @@ So far, we have shown that:
   * Small regular dropout doesn't seem harmful
   * Very high bayes dropout seems bad
 
+32x RNN with no dropout:
+
+```
+10658668.arien.ics.muni.cz.ay_1rnnd0 etc. (4x),
+10676217.arien.ics.muni.cz.ay_1rnn_i0d0 etc.
+10676263.arien.ics.muni.cz.ay_1rnn_i0d0 etc.
+[0.307231, 0.322597, 0.347030, 0.309661, 0.375453, 0.332430, 0.354851, 0.299810, 0.380887, 0.307368, 0.344801, 0.366382, 0.403766, 0.364815, 0.318076, 0.295354, 0.345617, 0.356424, 0.346753, 0.340065, 0.326070, 0.325360, 0.325105, 0.358304, 0.335235, 0.336816, 0.364727, 0.311757, 0.382863, 0.289366, 0.365342, 0.346157, ]
+```
+
+8x RNN with small normal dropout:
+
+```
+10676152.arien.ics.muni.cz.ay_1rnn_i14d14 etc.
+[0.358731, 0.345882, 0.319929, 0.362027, 0.313022, 0.404190, 0.351598, 0.328947, ]
+```
+
+8x RNN with ay_rnn_i0012d001214:
+
+```
+10676160.arien.ics.muni.cz.ay_1rnn_i0012d001214 etc.
+[0.344790, 0.392762, 0.347871, 0.389196, 0.342889, 0.388482, 0.364078, 0.366837, ]
+```
+
 To (dis)prove hypothesis, we need this other information:
 
-  * 8x Zero variant (i0d0)
-    (wip)
-  * 8x Normal dropout variant
-    (wip)
-  * 8x 1rnn ay_rnn_i0012d001214
+  * To improve intervals, let's try to gather at least 64 samples for each; single sample takes ~30min. for normal dropout, ~40min. for Bayesian dropout.
+  * Try an even heavier dropout i1412d001212
   * Ideally, random search for optimal parameters
+
+## wang
+
+8x RNN with no dropout:
+
+```
+10676221.arien.ics.muni.cz.aw_1rnn_i0d0 etc.
+[0.841589, 0.864377, 0.862564, 0.869369, 0.880000, 0.867366, 0.884359, 0.851474, ]
+```
+
+8x RNN with small normal dropout:
+
+```
+[0.857656, 0.865641, 0.914416, 0.869487, 0.845425, 0.865321, 0.847546, 0.869872, ]
+```
 
 ## Ubuntu dataset (larger)
 
