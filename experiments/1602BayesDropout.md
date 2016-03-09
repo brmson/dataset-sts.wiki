@@ -177,11 +177,12 @@ Epoch 8/16
 [0.350931, 0.403541, 0.355157, 0.360650, 0.347558, 0.317763, 0.340936, 0.314052, 0.369013, 0.362852, 0.379455, 0.369208, 0.363547, 0.338830, 0.328033, 0.357893, 0.315735, 0.344831, 0.312284, 0.343195, 0.333577, 0.398691, 0.338599, 0.431639, 0.323473, 0.360827, 0.341913, 0.352072, 0.359825, 0.332215, 0.367495, ]
 ```
 
-To (dis)prove hypothesis, we need this other information:
+We want this other information:
 
   * Big dropout check (wip)
   * Big normal dropout + big Bayesian dropout check (wip)
   * Big normal dropout + big Bayesian dropout without recurrent dropout (which is often not recommended) (wip)
+  * Is smaller dropout better for yoda-large, since dropout is ineffective for ubuntu?
 
 ## wang
 
