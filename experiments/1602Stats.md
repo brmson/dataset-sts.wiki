@@ -405,9 +405,19 @@ to compute per-sample variances) - 0.861145 (95% [0.857584, 0.864707]):
 
 Epoch size experiments (see below for the hypothesis):
 
-32x RNN with ranknet loss, whole training set per epoch (NOT the default): TODO
+31x (1 lost on time) RNN with ranknet loss, whole training set per epoch (NOT the default) - S.D. 0.0167; 0.841577 (95% [0.835441, 0.847712]):
 
-32x RNN with ranknet loss, 1/4 of training set per epoch (default): TODO
+```
+10679753.arien.ics.muni.cz.aw_1rnnd0_ef1 etc.
+[0.831282, 0.818509, 0.810256, 0.859518, 0.818333, 0.830256, 0.847582, 0.833938, 0.869231, 0.832564, 0.864103, 0.859634, 0.853480, 0.827436, 0.808974, 0.854359, 0.853590, 0.847399, 0.835256, 0.844615, 0.846667, 0.851795, 0.833608, 0.838876, 0.839744, 0.851696, 0.838333, 0.813480, 0.859231, 0.840769, 0.874359, ]
+```
+
+32x RNN with ranknet loss, 1/4 of training set per epoch (default) - S.D. 0.0169; 0.856848 (95% [0.850762, 0.862933]):
+
+```
+10679488.arien.ics.muni.cz.aw_1rnnd0 etc.
+[0.840147, 0.855828, 0.841282, 0.849872, 0.869872, 0.866740, 0.852564, 0.873223, 0.865458, 0.862051, 0.833077, 0.829744, 0.862540, 0.861538, 0.841506, 0.866960, 0.863462, 0.835275, 0.868269, 0.874359, 0.847564, 0.843095, 0.847912, 0.860000, 0.826055, 0.847282, 0.903095, 0.883949, 0.851399, 0.887296, 0.853718, 0.853993, ]
+```
 
 32x RNN with ranknet loss, 1/16 per epoch - S.D. 0.0136; 0.863885 (95% [0.858976, 0.868794]):
 
@@ -677,9 +687,19 @@ to catch a non-overfit state more reliably.
 
 Trying with a lot smaller epoch_fract.
 
-Whole training set per epoch (NOT the default) - TODO baseline ayl_1rnnd0_ef1
+Baseline - Whole training set per epoch (NOT the default) - S.D 0.0204; 0.310033 (95% [0.298760, 0.321305]):
 
-1/4 per epoch (default) - TODO baseline ayl_1rnnd0
+```
+10679721.arien.ics.muni.cz.ayl_1rnnd0_ef1 etc.
+[0.309443, 0.311259, 0.322551, 0.315876, 0.367579, 0.332002, 0.312541, 0.306521, 0.290616, 0.309784, 0.286010, 0.277661, 0.305673, 0.296863, 0.306110, ]
+```
+
+1/4 per epoch (default) - TODO baseline ayl_1rnnd0 - S.D. 0.0173; 0.343277 (95% [0.337029, 0.349524]):
+
+```
+10679392.arien.ics.muni.cz.ayl_1rnnd0 etc.
+[0.353663, 0.316637, 0.321250, 0.360174, 0.307570, 0.341113, 0.332053, 0.336861, 0.349766, 0.319837, 0.340765, 0.347325, 0.342680, 0.350187, 0.323083, 0.355484, 0.337717, 0.345329, 0.353294, 0.356538, 0.330751, 0.393283, 0.348533, 0.342982, 0.347189, 0.360988, 0.364278, 0.325011, 0.343543, 0.354219, 0.365118, 0.317631, ]
+```
 
 1/8 per epoch - S.D. 0.0184; 0.347661 (95% [0.341027, 0.354295]):
 
@@ -693,6 +713,8 @@ Whole training set per epoch (NOT the default) - TODO baseline ayl_1rnnd0_ef1
 ```
 [0.343935, 0.337130, 0.351966, 0.366985, 0.363245, 0.370190, 0.338837, 0.334054, 0.380590, 0.333754, 0.328994, 0.365974, 0.339291, 0.333019, 0.364365, 0.345196, 0.371232, 0.338825, 0.332462, 0.376150, 0.318515, 0.347955, 0.335286, 0.391504, 0.341732, 0.336154, 0.363080, 0.362547, 0.342730, 0.366894, 0.338887, 0.320461, ]
 ```
+
+Hypothesis not confirmed.
 
 yodaqa-large2470 dataset
 ------------------------
@@ -783,9 +805,5 @@ Ideas
 -----
 
   * Are some questions more variable than others?  Per-question RR variability.
-
-  * Maybe the validation performance is bound to train performance because we
-    sometimes tend to overfit too drastically - finer epochs could enable us
-    to catch a non-overfit state more reliably.  Try with a lot smaller
-    epoch_fract.
-    (wip)
+    (analysis begun, indeed there are extremes, but no clue how to proceed with
+    finding an explanation)
