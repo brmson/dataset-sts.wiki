@@ -1,0 +1,63 @@
+Transfer Learning Experiments
+=============================
+
+We try to train our model on a task with a lot of data, then try to apply it
+to a task with smaller dataset.  The final goal is to train a universal model
+for sentence-based semantic reasoning...
+
+Ubuntu Dialog RNN
+-----------------
+
+Train RNN on Ubuntu Dialog, apply it in other contexts...
+
+Our base model is 10648965.arien.ics.muni.cz.0rn8_tAs2_d0i0 - 80-token RNN
+of tdot sdim=2 pdim=1:
+
+	({"Ddim": "2", "batch_size": "128", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0xcf05a28>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"})
+
+The retraining on anssel looks like:
+
+	{"Ddim": "2", "balance_class": "True", "batch_size": "64", "dropout": "0.5", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "inp_e_dropout": "0.5", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0xca41c80>", "mlpsum": "sum", "nb_epoch": "16", "pact": "linear", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0xca41578>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"}
+
+(Therefore, classes are balanced; different loss function is used.)
+
+For now, our target is yodaqa/curatedv2.
+
+Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 and pact=linear (we forgot this in a few followup experiments) - TODO
+
+16x uay10648965rn8_i12d12 (pact=tanh missing!) - 0.406567 (95% [0.396726, 0.416408]):
+
+```
+10720680.arien.ics.muni.cz.uay10648965rn8_i12d12 etc.
+[0.434111, 0.425123, 0.440753, 0.402140, 0.405344, 0.385531, 0.400927, 0.419800, 0.385345, 0.393832, 0.422197, 0.429121, 0.394412, 0.387759, 0.394547, 0.384130, ]
+```
+
+This is a significant improvement!  Note that a typical behavior is
+initial very low val MRR which then however recovers quickly.
+
+16x uay10648965rn8_i23d23 (pact=tanh missing!) - 0.375708 (95% [0.357788, 0.393628]):
+
+```
+10720664.arien.ics.muni.cz.uay10648965rn8_i23d23 etc.
+[0.391461, 0.380260, 0.366748, 0.322265, 0.418886, 0.324551, 0.356732, 0.367108, 0.364346, 0.356275, 0.402762, 0.410457, 0.454514, 0.375668, 0.379674, 0.339624, ]
+```
+
+16x uay10648965rn8_i23d23_bce (pact=tanh missing!) (loss binary crossentropy, i.e. without changing the loss compared to Ubuntu) - 0.354747 (95% [0.323420, 0.386074]):
+
+```
+10720697.arien.ics.muni.cz.uay10648965rn8_i23d23_bce etc.
+[0.428772, 0.376948, 0.424435, 0.372013, 0.348488, 0.351694, 0.343715, 0.279636, 0.408026, 0.175946, 0.328287, 0.355549, 0.366263, 0.348897, 0.406161, 0.361124, ]
+```
+
+(the sharp initial dip in val mrr still occurs).
+
+12x ``uay10648965rn8_i23d23_ef8`` (pact=tanh missing!) (epoch_fract=1/8, based on observations of overfitting behavior) - 0.364901 (95% [0.341884, 0.387918]):
+
+```
+10720738.arien.ics.muni.cz.uay10648965rn8_i23d23_ef8 etc.
+[0.438845, 0.401883, 0.397337, 0.334052, 0.354876, 0.326908, 0.360647, 0.369588, 0.375161, 0.384821, 0.329601, 0.305097, ]
+```
+
+Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 (and pact=tanh as it should be) - 0.351717 (95% [0.343524, 0.359910]).
+
+Transfers with pact=tanh TODO

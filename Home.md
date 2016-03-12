@@ -7,6 +7,9 @@ Experiment reports (that will eventually maybe get into some papers in a polishe
   * [1602 Bayesian Dropout Experiments](1602BayesDropout)
   * [1602 Statistical Stability Experiments](1602Stats)
   * [1602 anssel RNN Hyperparameter Search](1602AnsselRNN)
+  * [1602 anssel CNN Hyperparameter Search](1602AnsselCNN)
+  * [1602 anssel attn1511 Hyperparameter Search](1602AnsselAttn1511)
+  * [1603 Transfer Learning Experiments](1602Transfer)
 
 TODO for experiments:
 

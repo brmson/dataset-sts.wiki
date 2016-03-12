@@ -49,7 +49,7 @@ tdot i.e. pact="tanh", ptscorer=B.dot_ptscorer TODO!
 [0.291450, 0.321549, 0.360601, 0.321138, 0.314937, 0.319708, 0.315095, 0.284857, ]
 ```
 
-7x sdim=2, pdim=1, tdot ay_1rnnd0_s2p1tdot - 0.332909 (95% [0.317992, 0.347826]):
+7x sdim=2, pdim=1, tdot (which is also used in the Tranfer experiments) ay_1rnnd0_s2p1tdot - 0.332909 (95% [0.317992, 0.347826]):
 
 ```
 10681212.arien.ics.muni.cz.ay_1rnnd0_s2p1tdot etc.
