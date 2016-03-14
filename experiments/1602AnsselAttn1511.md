@@ -16,7 +16,12 @@ attn1511 is a near-state-of-art model that models attention to select important 
 [0.297544, 0.369631, 0.429065, ]
 ```
 
-TODO ef1/4
+8x ay_1a51d0 - 0.467227 (95% [0.447812, 0.486642]):
+
+```
+10739077.arien.ics.muni.cz.ay_1a51d0 etc.
+[0.468351, 0.474777, 0.423373, 0.462561, 0.457953, 0.454790, 0.507381, 0.488632, ]
+```
 
 TODO i12d12
 

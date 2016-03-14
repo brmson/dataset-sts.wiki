@@ -60,4 +60,18 @@ initial very low val MRR which then however recovers quickly.
 
 Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 (and pact=tanh as it should be) - 0.351717 (95% [0.343524, 0.359910]).
 
-Transfers with pact=tanh TODO
+12x uay10648965rn8_i12d12t - 0.423714 (95% [0.401674, 0.445754]):
+
+```
+10736960.arien.ics.muni.cz.uay10648965rn8_i12d12t etc.
+[0.400878, 0.384704, 0.443747, 0.452339, 0.404232, 0.412879, 0.432941, 0.432817, 0.343167, 0.469059, 0.445414, 0.462392, ]
+```
+
+(this also solves the sharp initial dip in val mrr).
+
+4x uay10648965rn8_i23d23t - 0.397368 (95% [0.358360, 0.436375]):
+
+```
+10737066.arien.ics.muni.cz.uay10648965rn8_i23d23t etc.
+[0.394896, 0.359615, 0.426518, 0.408441, ]
+```

@@ -62,6 +62,8 @@ Baseline for non-Bayesian dropout 1/2 - 0.365131 (95% [0.356652, 0.373611]) (fro
 
 8x sdim=1 TODO!
 
+8x pact="tanh" TODO!
+
 8x sdim=1, pdim=5/2=2.5 (default value), pact="tanh" ay_1rnn_i12d12_s1p52t - 0.374482 (95% [0.361503, 0.387461]):
 
 ```
@@ -204,6 +206,31 @@ TODO process this with some nice tool.  Distilled:
 
   * Benchmark sdim=4, pdim=2 compared to 1rnn and see how long it takes
 
+23x ay_1rnn_i23d23_s4p2tdot - 0.354171 (95% [0.344686, 0.363656]):
+
+```
+10731587.arien.ics.muni.cz.ay_1rnn_i23d23_s4p2tdot etc.
+[0.375070, 0.369584, 0.316354, 0.372787, 0.392013, 0.342979, 0.345659, 0.360379, 0.339608, 0.358889, 0.361726, 0.379280, 0.360529, 0.346524, 0.362308, 0.322179, 0.340513, 0.298692, 0.385529, 0.363035, 0.366788, 0.349447, 0.336063, ]
+```
+
+Interesting! did tdot mess things up for the dropout tuning?
+
+or we won't be able to guess anything from individual samples.
+
 ### 4/5 dropout (final)
 
-TODO confirm findings from automated tuning
+Baseline (from BayesDropout) 0.415827 (95% [0.408099, 0.423554]).
+
+20x ay_1rnn_i45d45_s4p2tdot - 0.350500 (95% [0.341328, 0.359671]):
+
+```
+10739214.arien.ics.muni.cz.ay_1rnn_i45d45_s4p2tdot etc.
+[0.371234, 0.338251, 0.381913, 0.369576, 0.355388, 0.330645, 0.349966, 0.353879, 0.351151, 0.363340, 0.379282, 0.344599, 0.366437, 0.333251, 0.322626, 0.353949, 0.366681, 0.342111, 0.302228, 0.333485, ]
+```
+
+24x ay_1rnn_i45d45_s3p2tdot - 0.341946 (95% [0.333953, 0.349938]):
+
+```
+10731642.arien.ics.muni.cz.ay_1rnn_i45d45_s3p2tdot etc.
+[0.341057, 0.316921, 0.351668, 0.317970, 0.316332, 0.348401, 0.337350, 0.318023, 0.337985, 0.338498, 0.333824, 0.336234, 0.343213, 0.359052, 0.360386, 0.332316, 0.328997, 0.356152, 0.367019, 0.360280, 0.398054, 0.317150, 0.349487, 0.340323, ]
+```
