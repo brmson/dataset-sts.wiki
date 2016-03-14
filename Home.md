@@ -4,11 +4,15 @@ Welcome to the dataset-sts wiki!
 
 Experiment reports (that will eventually maybe get into some papers in a polished form) are linked here.  Some are pretty raw.  File names start with YYMM of when the experiment began.  (Because, say, revisiting Bayesian dropout may make sense with better models and/or Keras bugfixes in half a year.)
 
-  * [1602 Bayesian Dropout Experiments](1602BayesDropout)
-  * [1602 Statistical Stability Experiments](1602Stats)
+Model hyperparameter tuning:
+  * [1602 anssel Avg Hyperparameter Search](1603AnsselAvg)
   * [1602 anssel RNN Hyperparameter Search](1602AnsselRNN)
   * [1602 anssel CNN Hyperparameter Search](1602AnsselCNN)
   * [1602 anssel attn1511 Hyperparameter Search](1602AnsselAttn1511)
+
+Other:
+  * [1602 Bayesian Dropout Experiments](1602BayesDropout)
+  * [1602 Statistical Stability Experiments](1602Stats)
   * [1603 Transfer Learning Experiments](1602Transfer)
 
 TODO for experiments:
