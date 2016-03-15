@@ -1,0 +1,20 @@
+Answer Sentence Selection RNN-CNN Parameters
+============================================
+
+RNN-CNN combo, or also "attentionless attn1511".
+
+## yodaqa-curatedv2
+
+1rnncnn config:
+
+	{"Ddim": "2", "balance_class": "False", "batch_size": "160", "cdim": "{1: 1, 2: 0.5, 3: 0.5, 4: 0.5, 5: 0.5}", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0.75", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "inp_e_dropout": "0.75", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0xc171de8>", "mlpsum": "sum", "nb_epoch": "16", "pact": "linear", "pdim": "2.5", "project": "True", "ptscorer": "<function mlp_ptscorer at 0xc177848>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"}
+
+1x ay_1rnncnn (rnncnn--8c20398b87d1bc8) - 0.269639
+
+1x ay_1rnncnn sdim=1 'cdim={2:3}' 'cnnact="relu"' (rnncnn--2d51ed51556409de) - 0.271150
+
+1x ay_1rnncnn sdim=1 'cdim={2:3}' 'cnnact="relu"' 'pact="tanh"' inp_e_dropout=0 dropout=0 (rnncnn--5cbede8c97a72de0) - 0.376694
+
+1x ay_1rnncnn sdim=1 'cnnact="relu"' 'pact="tanh"' inp_e_dropout=0 dropout=0 (rnncnn--1e5db9922d83a6d2) - 0.402643
+
+1x ay_1rnncnn sdim=1 'cnnact="relu"' 'pact="tanh"' inp_e_dropout=1/2 dropout=1/2 TODO
