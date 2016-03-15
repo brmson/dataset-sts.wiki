@@ -14,6 +14,7 @@ Other:
   * [1602 Bayesian Dropout Experiments](1602BayesDropout)
   * [1602 Statistical Stability Experiments](1602Stats)
   * [1603 Transfer Learning Experiments](1602Transfer)
+  * [1603 TermFrequency Experiments](1603TF)
 
 TODO for experiments:
 
