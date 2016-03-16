@@ -30,6 +30,24 @@ attn1511 is a near-state-of-art model that models attention to select important 
 [0.534213, 0.465073, 0.506191, 0.502081, 0.477935, 0.453235, 0.470745, 0.475528, 0.445433, 0.491368, 0.451581, 0.484796, 0.485237, 0.449552, 0.492834, 0.435048, 0.460565, ]
 ```
 
+8x ay_1a51_i34d34 - 0.435022 (95% [0.395684, 0.474361]):
+
+```
+10776831.arien.ics.muni.cz.ay_1a51_i34d34 etc.
+[0.444848, 0.516539, 0.364797, 0.459191, 0.445569, 0.451148, 0.434366, 0.363721, ]
+```
+
+8x ay_1a51_i45d45 - 0.430352 (95% [0.399448, 0.461255]):
+
+```
+10776811.arien.ics.muni.cz.ay_1a51_i45d45 etc.
+[0.474579, 0.435509, 0.413227, 0.376304, 0.482622, 0.460141, 0.387999, 0.412432, ]
+```
+
+Dropout is not beneficial!
+
+8x transfer learning baseline ay_1a51d0_c12s12dot - TODO
+
 Non-softmax focus experiments:
 
 1x ay_1a51_i34d34 - 0.508993
@@ -143,3 +161,69 @@ d44d426669c9384 0.462679 {"Ddim": "2", "adim": "0.25", "attn_mode": "sum", "bala
 10739140.arien.ics.muni.cz.ay_1a51_i12d12_s1D1_crelu etc.
 [0.480890, 0.476020, 0.475552, 0.478026, 0.490553, 0.474001, 0.487312, 0.456299, 0.474825, 0.480515, 0.476974, 0.482320, 0.470621, 0.497697, 0.469605, 0.450156, 0.487766, 0.465605, 0.491329, 0.476710, 0.471843, 0.465563, ]
 ```
+
+## ubuntu
+
+10639380.arien.ics.muni.cz.a51_sCdot_a1
+
+        RunID: attn1511-11e382196688634d  ({"Ddim": "2", "adim": "1", "attn_mode": "sum", "batch_size": "192", "cdim": "1", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0.75", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xd0da5f0>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	200064/200000 [==============================] - 2461s - loss: 0.3899                                                         val mrr 0.677996
+        Predict&Eval (best epoch)
+        Val MRR: 0.693203
+        Val 2-R@1: 0.863037
+        Val 10-R@1: 0.536912  10-R@2: 0.707464  10-R@5: 0.924284
+
+10639381.arien.ics.muni.cz.a51_sCdot_c12
+
+        RunID: attn1511--64338ac592ae6282  ({"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "batch_size": "192", "cdim": "0.5", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0.75", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xbd915f0>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	200064/200000 [==============================] - 2350s - loss: 0.5379                                                         val mrr 0.570424
+        Predict&Eval (best epoch)
+        Val MRR: 0.609489
+        Val 2-R@1: 0.775051
+        Val 10-R@1: 0.461810  10-R@2: 0.585787  10-R@5: 0.810992
+
+10649013.arien.ics.muni.cz.a51d0_sCdot_c2
+
+        RunID: attn1511-711caef77096d728  ({"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "batch_size": "192", "cdim": "2", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xc5eac80>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	200064/200000 [==============================] - 2857s - loss: 0.1968                                                         val mrr 0.741777
+        Predict&Eval (best epoch)
+        Val MRR: 0.774761
+        Val 2-R@1: 0.902096
+        Val 10-R@1: 0.655470  10-R@2: 0.792280  10-R@5: 0.949796
+
+10649015.arien.ics.muni.cz.a51d0_sCdot
+
+        RunID: attn1511--156abb54ad7724db  ({"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "batch_size": "192", "cdim": "1", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xcba4050>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	200064/200000 [==============================] - 2406s - loss: 0.2013                                                         val mrr 0.743263
+        Predict&Eval (best epoch)
+        Val MRR: 0.774890
+        Val 2-R@1: 0.902249
+        Val 10-R@1: 0.656748  10-R@2: 0.792280  10-R@5: 0.947751
+
+10649016.arien.ics.muni.cz.a51d0_sCdot_c12
+
+        RunID: attn1511--56ec61ba4b2fffb5  ({"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "batch_size": "192", "cdim": "0.5", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xd9fa050>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	200064/200000 [==============================] - 2167s - loss: 0.1955                                                         val mrr 0.741723
+        Predict&Eval (best epoch)
+        Val MRR: 0.772967
+        Val 2-R@1: 0.902658
+        Val 10-R@1: 0.654039  10-R@2: 0.788088  10-R@5: 0.948364
+
+10649019.arien.ics.muni.cz.a51d0_sCdot_a1
+
+        RunID: attn1511--51a91352567c4134  ({"Ddim": "2", "adim": "1", "attn_mode": "sum", "batch_size": "192", "cdim": "1", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xcb48050>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	200064/200000 [==============================] - 2537s - loss: 0.1934                                                         val mrr 0.740856
+        Predict&Eval (best epoch)
+        Val MRR: 0.776363
+        Val 2-R@1: 0.901892
+        Val 10-R@1: 0.658436  10-R@2: 0.793200  10-R@5: 0.949591
+
+Our choice is 10649016 ``a51d0_sCdot_c12`` because it seems about as good as the best models, but trains somewhat quicker: inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2
+
+Transfer learning for anssel may want MLP - re-benchmark with MLP classifier and no dropout - TODO.

@@ -23,6 +23,8 @@ The retraining on anssel looks like:
 
 For now, our target is yodaqa/curatedv2.
 
+### pact=linear
+
 Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 and pact=linear (we forgot this in a few followup experiments) - TODO
 
 16x uay10648965rn8_i12d12 (pact=tanh missing!) - 0.406567 (95% [0.396726, 0.416408]):
@@ -58,7 +60,15 @@ initial very low val MRR which then however recovers quickly.
 [0.438845, 0.401883, 0.397337, 0.334052, 0.354876, 0.326908, 0.360647, 0.369588, 0.375161, 0.384821, 0.329601, 0.305097, ]
 ```
 
-Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 (and pact=tanh as it should be) - 0.351717 (95% [0.343524, 0.359910]).
+### pact=tanh
+
+Models below have been retrained with pact=tanh as it should be.
+
+Baseline (AnsselRNN) trained on yodaqa only, with dropout 0 ay_1rnnd0_s2p1tdot - 0.332909 (95% [0.317992, 0.347826]):
+
+Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 ay_1rnn_i12d12_s2p1tdot - 0.351717 (95% [0.343524, 0.359910]).
+
+Transfer learning baseline - ay_1rnn_i45d45_s2p1tdot - TODO
 
 12x uay10648965rn8_i12d12t - 0.423714 (95% [0.401674, 0.445754]):
 
@@ -75,3 +85,51 @@ Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 (and pact=tanh as 
 10737066.arien.ics.muni.cz.uay10648965rn8_i23d23t etc.
 [0.394896, 0.359615, 0.426518, 0.408441, 0.368428, 0.431601, 0.353829, 0.298714, 0.406918, 0.399931, 0.385726, 0.402983, 0.408956, 0.375196, 0.407691, 0.471606, ]
 ```
+
+16x uay10648965rn8_i0d0t - 0.471582 (95% [0.454885, 0.488279]):
+
+```
+10776891.arien.ics.muni.cz.uay10648965rn8_i0d0t etc.
+[0.465015, 0.448980, 0.479760, 0.478839, 0.424187, 0.513608, 0.553039, 0.454582, 0.443496, 0.429073, 0.468391, 0.457913, 0.480083, 0.506280, 0.467149, 0.474921, ]
+```
+
+**Learned:** Transfer learning dramatically improves model, we are probably training the RNN model really powerfully!
+But very importantly, the trained weights either are or aren't conditioned to deal with dropout - originally trained model must retain dropout.
+
+Next steps:
+  * attn1511 model
+  * models with piecewise retraining disabled
+  * transfer for bm25 reranking
+
+Ubuntu Dialog attn1511
+----------------------
+
+### cdim=1/2
+
+Our base model is ``10649016.arien.ics.muni.cz.a51d0_sCdot_c12`` - 160(?)-token attn1511 no-dropout cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2:
+
+        RunID: attn1511--56ec61ba4b2fffb5  ({"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "batch_size": "192", "cdim": "0.5", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xd9fa050>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+The retraining on anssel looks like:
+
+	{"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "balance_class": "True", "batch_size": "64", "cdim": "0.5", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "focus_act": "softmax", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0xcc0b230>", "mlpsum": "sum", "nb_epoch": "16", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xcc04aa0>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"}
+
+(Therefore, classes are balanced; different loss function is used.)
+
+For now, our target is yodaqa/curatedv2.
+
+Baseline (without pretraining) - TODO
+
+2x inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 (attn1511--2045af5185f9a68a, attn1511--7d0d91aacf3fd15c) - [0.445205, 0.39]
+
+1x inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 "fix_layers=['emb']" (attn1511-f6db6998c0117eb) - 0.409512
+
+### cdim=1
+
+A different base model ``10649015.arien.ics.muni.cz.a51d0_sCdot`` (attn1511--156abb54ad7724db) is wider with inp_e_dropout=0 dropout=0 ptscorer=B.dot_ptscorer sdim=1/2 cdim=1:
+
+	{"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "batch_size": "192", "cdim": "1", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "e_add_flags": "True", "embdim": "300", "focus_act": "softmax", "inp_e_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function dot_ptscorer at 0xcba4050>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"}
+
+Baseline (without pretraining) - TODO (not wip)
+
+Retrained (attn1511--4d8cc9688816c65) - 0.456923

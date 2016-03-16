@@ -23,4 +23,10 @@ RNN-CNN combo, or also "attentionless attn1511".
 
 1x ay_1rnncnn sdim=1 'cnnact="relu"' 'pact="relu"' inp_e_dropout=0 dropout=0 (rnncnn--10fccb9aa05991e1) - 0.398592
 
+1x ay_1rnncnn 'cnnact="relu"' 'pact="tanh"' inp_e_dropout=0 dropout=0 - TODO
+
 2x ay_1rnncnn 'cnnact="relu"' 'pact="relu"' inp_e_dropout=0 dropout=0 (rnncnn-1ff6512c1ad2703b, rnncnn-39d98497a9e62273) - [0.391590, 0.343675]
+
+1x ay_1rnncnnd0 'cnnact="tanh"' 'pact="tanh"' (rnncnn--74f6477140c434f) - 0.401744
+
+1x ay_1rnncnnd0 'cnnact="tanh"' 'pact="tanh"' sdim=1 (rnncnn--71e255377233d787) - 0.364815
