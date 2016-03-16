@@ -45,7 +45,14 @@ Compared to RNN, note the Ddim=1, as well as high internal dropout 4/5.
 
 (whether we use elementwise sum or absolute distance doesn't matter)
 
-TODO i12d12
+16x baseline for RandomSearch ay_1cnn_i12d12t - 0.342397 (95% [0.326954, 0.357839]):
+
+```
+10745811.arien.ics.muni.cz.ay_1cnn_i12d12t etc.
+[0.302120, 0.332215, 0.323852, 0.401458, 0.353206, 0.306473, 0.291422, 0.338478, 0.381578, 0.351939, 0.364919, 0.349142, 0.346782, 0.376348, 0.338148, 0.320265, ]
+```
+
+TODO what about no dropout?
 
 ----
 
@@ -100,7 +107,33 @@ Most notably, this has internal dropout as 1/2 instead of 4/5.
 1ad9035c69d97ee1 0.443827 {"Ddim": "1", "balance_class": "False", "batch_size": "160", "cdim": "{1: 0.5, 2: 1, 3: 1, 5: 0.5}", "cnnact": "relu", "cnninit": "glorot_uniform", "dropout": "0.5", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "inp_e_dropout": "0.5", "inp_w_dropout": "0", "l2reg": "1e-05", "loss": "<function ranknet at 0xbf45410>", "mlpsum": "sum", "nb_epoch": "16", "pact": "tanh", "pdim": "2", "project": "True", "ptscorer": "<function mlp_ptscorer at 0xbf3ed70>"}
 ```
 
-TODO benchmark this setup in detail ("2cnn"), plus basic variations
+16x ay_1cnn_i12d12t_crelu - 0.360639 (95% [0.348838, 0.372440]):
+
+```
+10745827.arien.ics.muni.cz.ay_1cnn_i12d12t_crelu etc.
+[0.383331, 0.354686, 0.377177, 0.337458, 0.325115, 0.338724, 0.367645, 0.407843, 0.334177, 0.389462, 0.365057, 0.361076, 0.365694, 0.333640, 0.372650, 0.356492, ]
+```
+
+16x ay_1cnn_i12d12tp2_crelu - 0.363154 (95% [0.348820, 0.377488]):
+
+```
+10745843.arien.ics.muni.cz.ay_1cnn_i12d12tp2_crelu etc.
+[0.375069, 0.401165, 0.348604, 0.365775, 0.328540, 0.335079, 0.325679, 0.410980, 0.394049, 0.392161, 0.365593, 0.335101, 0.337968, 0.354856, 0.388777, 0.351067, ]
+```
+
+16x ay_1cnn_i12d12tp2_crelu1211110012 (grid search result) - 0.376768 (95% [0.365899, 0.387637]):
+
+```
+10745859.arien.ics.muni.cz.ay_1cnn_i12d12tp2_crelu1211110012 etc.
+[0.363973, 0.387154, 0.357717, 0.331872, 0.382500, 0.360163, 0.413687, 0.393420, 0.344466, 0.398210, 0.377632, 0.376403, 0.382119, 0.388495, 0.396283, 0.374189, ]
+```
+
+16x ay_1cnn_i12d12tp2_ct1211110012 - 0.340778 (95% [0.331372, 0.350184]):
+
+```
+10745875.arien.ics.muni.cz.ay_1cnn_i12d12tp2_ct1211110012 etc.
+[0.331238, 0.304096, 0.339431, 0.358262, 0.339176, 0.325519, 0.332444, 0.343566, 0.334320, 0.364965, 0.369329, 0.347300, 0.319419, 0.371460, 0.336344, 0.335581, ]
+```
 
 16x ay_1cnn_i12d12tp2_crelu0031000000 - 0.342156 (95% [0.324243, 0.360069]):
 

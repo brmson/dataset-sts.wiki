@@ -23,7 +23,26 @@ attn1511 is a near-state-of-art model that models attention to select important 
 [0.468351, 0.474777, 0.423373, 0.462561, 0.457953, 0.454790, 0.507381, 0.488632, ]
 ```
 
-TODO i12d12
+17x ay_1a51_i12d12 - 0.475377 (95% [0.462617, 0.488138]):
+
+```
+10739085.arien.ics.muni.cz.ay_1a51_i12d12 etc.
+[0.534213, 0.465073, 0.506191, 0.502081, 0.477935, 0.453235, 0.470745, 0.475528, 0.445433, 0.491368, 0.451581, 0.484796, 0.485237, 0.449552, 0.492834, 0.435048, 0.460565, ]
+```
+
+Non-softmax focus experiments:
+
+1x ay_1a51_i34d34 - 0.508993
+
+1x ay_1a51_i34d34_sigmoid/norm (attn1511-4231da2347d7c633) focus_act="sigmoid/norm" - 0.408475
+
+1x ay_1a51_i34d34_tanh/norm (attn1511-62ded3032528cf69) focus_act="tanh/norm" - 0.431351
+
+1x ay_1a51_i34d34_dot (attn1511--5a2f60ee436e45d6) attn_mode='dot' - 0.418623
+
+1x ay_1a51_i34d34_dot_tanh/norm (attn1511-49faaf7a6f7a336) focus_act="tanh/norm" "attn_mode='dot' - 0.434465
+
+(focus_act='relu/norm' doesn't work at all, nan loss)
 
 ----
 
@@ -104,4 +123,23 @@ d44d426669c9384 0.462679 {"Ddim": "2", "adim": "0.25", "attn_mode": "sum", "bala
 -1e21422e8afa5ada 0.515602 {"Ddim": "1", "adim": "1", "attn_mode": "sum", "balance_class": "False", "batch_size": "160", "cdim": "2", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0.5", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "focus_act": "softmax", "inp_e_dropout": "0.5", "inp_w_dropout": "0", "l2reg": "1e-05", "loss": "<function ranknet at 0xb6dbc80>", "mlpsum": "sum", "nb_epoch": "16", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function mlp_ptscorer at 0xb6db668>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "1"}
 ```
 
-TODO measure this and tweaks
+17x ay_1a51_i12d12 - 0.475377 (95% [0.462617, 0.488138]):
+
+```
+10739085.arien.ics.muni.cz.ay_1a51_i12d12 etc.
+[0.534213, 0.465073, 0.506191, 0.502081, 0.477935, 0.453235, 0.470745, 0.475528, 0.445433, 0.491368, 0.451581, 0.484796, 0.485237, 0.449552, 0.492834, 0.435048, 0.460565, ]
+```
+
+20x ay_1a51_i12d12_s1D1 - 0.484051 (95% [0.478339, 0.489763]):
+
+```
+10739132.arien.ics.muni.cz.ay_1a51_i12d12_s1D1 etc.
+[0.475571, 0.478771, 0.481291, 0.477475, 0.494344, 0.465826, 0.503417, 0.478698, 0.486257, 0.500414, 0.488591, 0.485898, 0.478274, 0.471880, 0.491617, 0.484207, 0.508996, 0.456956, 0.479755, 0.492782, ]
+```
+
+22x ay_1a51_i12d12_s1D1_crelu - 0.476372 (95% [0.471518, 0.481226]):
+
+```
+10739140.arien.ics.muni.cz.ay_1a51_i12d12_s1D1_crelu etc.
+[0.480890, 0.476020, 0.475552, 0.478026, 0.490553, 0.474001, 0.487312, 0.456299, 0.474825, 0.480515, 0.476974, 0.482320, 0.470621, 0.497697, 0.469605, 0.450156, 0.487766, 0.465605, 0.491329, 0.476710, 0.471843, 0.465563, ]
+```
