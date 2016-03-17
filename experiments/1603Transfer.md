@@ -96,10 +96,35 @@ Transfer learning baseline - ay_1rnn_i45d45_s2p1tdot - TODO
 **Learned:** Transfer learning dramatically improves model, we are probably training the RNN model really powerfully!
 But very importantly, the trained weights either are or aren't conditioned to deal with dropout - originally trained model must retain dropout.
 
-Next steps:
-  * attn1511 model
-  * models with piecewise retraining disabled
-  * transfer for bm25 reranking
+What is we disable retraining of some pieces?  It's not helpful...
+
+8x uay10648965rn8_i0d0t_Femb - 0.455584 (95% [0.435480, 0.475688]):
+
+```
+10783321.arien.ics.muni.cz.uay10648965rn8_i0d0t_Femb etc.
+[0.485578, 0.479378, 0.442506, 0.430708, 0.439433, 0.488327, 0.423376, 0.455367, ]
+```
+
+8x uay10648965rn8_i0d0t_Fembrnn - 0.452705 (95% [0.426608, 0.478803]):
+
+```
+10783329.arien.ics.muni.cz.uay10648965rn8_i0d0t_Fembrnn etc.
+[0.466521, 0.385836, 0.465697, 0.447388, 0.437960, 0.459286, 0.504398, 0.454555, ]
+```
+
+8x uay10648965rn8_i0d0t_Fembproj - 0.470526 (95% [0.460340, 0.480711]):
+
+```
+10783362.arien.ics.muni.cz.uay10648965rn8_i0d0t_Fembproj etc.
+[0.471958, 0.487768, 0.474600, 0.464810, 0.446978, 0.484978, 0.461867, 0.471247, ]
+```
+
+8x uay10648965rn8_i0d0t_Frnn - 0.462510 (95% [0.434327, 0.490694]):
+
+```
+10783370.arien.ics.muni.cz.uay10648965rn8_i0d0t_Frnn etc.
+[0.476891, 0.443543, 0.474633, 0.479821, 0.458619, 0.521861, 0.448013, 0.396701, ]
+```
 
 Ubuntu Dialog attn1511
 ----------------------
@@ -118,11 +143,32 @@ The retraining on anssel looks like:
 
 For now, our target is yodaqa/curatedv2.
 
+Basically always, the best epoch is the first one (i.e. after 1/4 of dataset!).
+
 Baseline (without pretraining) - TODO
 
 2x inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 (attn1511--2045af5185f9a68a, attn1511--7d0d91aacf3fd15c) - [0.445205, 0.39]
 
 1x inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 "fix_layers=['emb']" (attn1511-f6db6998c0117eb) - 0.409512
+
+1x above + "fix_layers=['emb', 'rnnf', 'rnnb']" (attn1511--2eaab74e1f83ef7c) - 0.443038
+
+1x above + rmsprop attn1511-db7b6f8014ed1e - 0.503849 (in fifth epoch! less overfit?)
+
+wang untrained MRR 0.768242
+
+1x above (inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 "fix_layers=['emb', 'rnnf', 'rnnb']" "opt='rmsprop'") on wang (attn1511-4033621cc636bab1) - 0.822308
+
+1x above + epoch_fract=1/8 (attn1511-3389ef1cd1a79ca4) - 0.842308
+
+1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb']" (attn1511--82ea9b99d6401ac) - 0.834872
+
+1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb', 'e0c', 'e1c']" (attn1511--204bfdeed994d170, attn1511--204bfdeed994d170) - 0.833077, 0.851795
+
+1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb', 'e0c', 'e1c']", adam (attn1511--309a8fcfd0b885cb) - 0.872308
+
+1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb', 'rnnf', 'rnnb', 'e0c', 'e1c']", rmsprop again (attn1511-39d39c15dc15bda2) - 0.835641
+
 
 ### cdim=1
 
@@ -132,4 +178,8 @@ A different base model ``10649015.arien.ics.muni.cz.a51d0_sCdot`` (attn1511--156
 
 Baseline (without pretraining) - TODO (not wip)
 
-Retrained (attn1511--4d8cc9688816c65) - 0.456923
+Retrained, no dropout (attn1511--4d8cc9688816c65) - 0.456923
+
+"fix_layers=['emb', 'rnnf', 'rnnb']" attn1511--4194fdb44eb263a6 - 0.528661
+
+above + rmsprop - 0.503849

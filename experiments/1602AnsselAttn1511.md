@@ -46,7 +46,12 @@ attn1511 is a near-state-of-art model that models attention to select important 
 
 Dropout is not beneficial!
 
-8x transfer learning baseline ay_1a51d0_c12s12dot - TODO
+16x transfer learning baseline ay_1a51d0_c12s12dot - 0.336538 (95% [0.322145, 0.350931]):
+
+```
+10783229.arien.ics.muni.cz.ay_1a51d0_c12s12dot etc.
+[0.343768, 0.330794, 0.299370, 0.336806, 0.373948, 0.346185, 0.313222, 0.359498, 0.393426, 0.350097, 0.330460, 0.340535, 0.290558, 0.293632, 0.350445, 0.331868, ]
+```
 
 Non-softmax focus experiments:
 
@@ -141,6 +146,10 @@ d44d426669c9384 0.462679 {"Ddim": "2", "adim": "0.25", "attn_mode": "sum", "bala
 -1e21422e8afa5ada 0.515602 {"Ddim": "1", "adim": "1", "attn_mode": "sum", "balance_class": "False", "batch_size": "160", "cdim": "2", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0.5", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "focus_act": "softmax", "inp_e_dropout": "0.5", "inp_w_dropout": "0", "l2reg": "1e-05", "loss": "<function ranknet at 0xb6dbc80>", "mlpsum": "sum", "nb_epoch": "16", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function mlp_ptscorer at 0xb6db668>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "1"}
 ```
 
+This one is interesting because it works nice with sdim=1/2.
+
+	-198090a409940443 0.511067 {"Ddim": "1", "adim": "1", "attn_mode": "sum", "balance_class": "False", "batch_size": "160", "cdim": "3", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0.5", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "focus_act": "softmax", "inp_e_dropout": "0.5", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0xb6dbc80>", "mlpsum": "sum", "nb_epoch": "16", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function mlp_ptscorer at 0xb6db668>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"}
+
 17x ay_1a51_i12d12 - 0.475377 (95% [0.462617, 0.488138]):
 
 ```
@@ -161,6 +170,21 @@ d44d426669c9384 0.462679 {"Ddim": "2", "adim": "0.25", "attn_mode": "sum", "bala
 10739140.arien.ics.muni.cz.ay_1a51_i12d12_s1D1_crelu etc.
 [0.480890, 0.476020, 0.475552, 0.478026, 0.490553, 0.474001, 0.487312, 0.456299, 0.474825, 0.480515, 0.476974, 0.482320, 0.470621, 0.497697, 0.469605, 0.450156, 0.487766, 0.465605, 0.491329, 0.476710, 0.471843, 0.465563, ]
 ```
+
+## wang
+
+Baseline - 2a51:
+
+	{"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "balance_class": "False", "batch_size": "160", "cdim": "2", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0.5", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "focus_act": "softmax", "inp_e_dropout": "0.5", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0xb8c4b18>", "mlpsum": "sum", "nb_epoch": "16", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function mlp_ptscorer at 0xb8cc500>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "1"}
+
+Baseline attn1511--48015bb276a5a773: 0.848168
+
+No dropout attn1511-3555c0fde94bb456: 0.876154
+
+1/2 dropout, transfer config attn1511--2bc024977a852a88 attn1511-48fbff404382d333: 0.770385, 0.807015
+
+No dropout, transfer config (cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2) attn1511-747fbbd194b07973 attn1511--28de41e5fb6aa5f1: [0.825641, 0.784033]
+
 
 ## ubuntu
 
@@ -226,4 +250,14 @@ d44d426669c9384 0.462679 {"Ddim": "2", "adim": "0.25", "attn_mode": "sum", "bala
 
 Our choice is 10649016 ``a51d0_sCdot_c12`` because it seems about as good as the best models, but trains somewhat quicker: inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2
 
-Transfer learning for anssel may want MLP - re-benchmark with MLP classifier and no dropout - TODO.
+Transfer learning for anssel may want MLP - re-benchmark with MLP classifier and no dropout:
+10784608.arien.ics.muni.cz.a51d0_s12c11
+
+	RunID: attn1511--2484866139c00683  ({"Ddim": "2", "adim": "0.5", "attn_mode": "sum", "batch_size": "192", "cdim": "1", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "focus_act": "softmax", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function mlp_ptscorer at 0xc4f8de8>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	200064/200000 [==============================] - 2480s - loss: 0.1920                                                         val mrr 0.734266
+	Predict&Eval (best epoch)
+	Val MRR: 0.755622
+	Val 2-R@1: 0.890542
+	Val 10-R@1: 0.632566  10-R@2: 0.767638  10-R@5: 0.936299
+

@@ -236,7 +236,14 @@ or we won't be able to guess anything from individual samples.
 
 Baseline (from BayesDropout) 0.415827 (95% [0.408099, 0.423554]).
 
-Transfer learning baseline - ay_1rnn_i45d45_s2p1tdot - TODO
+16x ay_1rnn_i45d45_s2p2t (i.e. p 2.5 to 2, +t) - TODO.
+
+8x transfer learning baseline ay_1rnn_i45d45_s2p1tdot - 0.350665 (95% [0.336821, 0.364508]):
+
+```
+10783017.arien.ics.muni.cz.ay_1rnn_i45d45_s2p1tdot etc.
+[0.348711, 0.317360, 0.363682, 0.342676, 0.358955, 0.377087, 0.354354, 0.342493, ]
+```
 
 20x ay_1rnn_i45d45_s4p2tdot - 0.350500 (95% [0.341328, 0.359671]):
 
