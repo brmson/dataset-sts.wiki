@@ -30,3 +30,12 @@ RNN-CNN combo, or also "attentionless attn1511".
 1x ay_1rnncnnd0 'cnnact="tanh"' 'pact="tanh"' (rnncnn--74f6477140c434f) - 0.401744
 
 1x ay_1rnncnnd0 'cnnact="tanh"' 'pact="tanh"' sdim=1 (rnncnn--71e255377233d787) - 0.364815
+
+## ubuntu
+
+rnncnn--501b84f4f8e5947a, no dropout
+
+	RunID: rnncnn--501b84f4f8e5947a  ({"Ddim": "2", "batch_size": "192", "cdim": "{1: 1, 2: 0.5, 3: 0.5, 4: 0.5, 5: 0.5}", "cnnact": "relu", "cnninit": "glorot_uniform", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "pact": "tanh", "pdim": "2", "project": "True", "ptscorer": "<function mlp_ptscorer at 0x94db1b8>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"})
+
+	Epoch 10/32
+	200064/200000 [==============================] - 3641s - loss: 0.3930                                                         val mrr 0.763290

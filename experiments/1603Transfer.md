@@ -93,6 +93,13 @@ Transfer learning baseline - ay_1rnn_i45d45_s2p1tdot - TODO
 [0.465015, 0.448980, 0.479760, 0.478839, 0.424187, 0.513608, 0.553039, 0.454582, 0.443496, 0.429073, 0.468391, 0.457913, 0.480083, 0.506280, 0.467149, 0.474921, ]
 ```
 
+4x uay10648965rn8_i0d0t_rmsprop - 0.493405 (95% [0.470097, 0.516714]):
+
+```
+10785252.arien.ics.muni.cz.uay10648965rn8_i0d0t_rmsprop etc.
+[0.495191, 0.487384, 0.475401, 0.515646, ]
+```
+
 **Learned:** Transfer learning dramatically improves model, we are probably training the RNN model really powerfully!
 But very importantly, the trained weights either are or aren't conditioned to deal with dropout - originally trained model must retain dropout.
 
@@ -126,6 +133,15 @@ What is we disable retraining of some pieces?  It's not helpful...
 [0.476891, 0.443543, 0.474633, 0.479821, 0.458619, 0.521861, 0.448013, 0.396701, ]
 ```
 
+wang: baseline MRR 0.842155
+
+8x uaw10648965rn8_i0d0t_rmsprop - 0.872871 (95% [0.868261, 0.877481]):
+
+```
+10785261.arien.ics.muni.cz.uaw10648965rn8_i0d0t_rmsprop etc.
+[0.878205, 0.873077, 0.869231, 0.870147, 0.866667, 0.866667, 0.875641, 0.883333, ]
+```
+
 Ubuntu Dialog attn1511
 ----------------------
 
@@ -155,6 +171,13 @@ Baseline (without pretraining) - TODO
 
 1x above + rmsprop attn1511-db7b6f8014ed1e - 0.503849 (in fifth epoch! less overfit?)
 
+8x uay10649016a51d0_rmsprop - 0.503346 (95% [0.486315, 0.520376]):
+
+```
+10785304.arien.ics.muni.cz.uay10649016a51d0_rmsprop etc.
+[0.524046, 0.488576, 0.514498, 0.511442, 0.526407, 0.513901, 0.481409, 0.466486, ]
+```
+
 wang untrained MRR 0.768242
 
 1x above (inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 "fix_layers=['emb', 'rnnf', 'rnnb']" "opt='rmsprop'") on wang (attn1511-4033621cc636bab1) - 0.822308
@@ -169,6 +192,12 @@ wang untrained MRR 0.768242
 
 1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb', 'rnnf', 'rnnb', 'e0c', 'e1c']", rmsprop again (attn1511-39d39c15dc15bda2) - 0.835641
 
+8x uaw10649016a51d0_rmsprop - 0.855185 (95% [0.846702, 0.863668]):
+
+```
+10785296.arien.ics.muni.cz.uaw10649016a51d0_rmsprop etc.
+[0.857326, 0.857326, 0.842821, 0.870256, 0.854487, 0.867051, 0.854121, 0.838095, ]
+```
 
 ### cdim=1
 
@@ -183,3 +212,4 @@ Retrained, no dropout (attn1511--4d8cc9688816c65) - 0.456923
 "fix_layers=['emb', 'rnnf', 'rnnb']" attn1511--4194fdb44eb263a6 - 0.528661
 
 above + rmsprop - 0.503849
+

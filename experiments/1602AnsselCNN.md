@@ -141,3 +141,9 @@ Most notably, this has internal dropout as 1/2 instead of 4/5.
 10742018.arien.ics.muni.cz.ay_1cnn_i12d12tp2_crelu0031000000 etc.
 [0.370126, 0.406253, 0.307128, 0.300053, 0.313325, 0.330850, 0.316754, 0.346204, 0.385596, 0.336538, 0.401895, 0.357748, 0.315338, 0.296303, 0.345616, 0.344768, ]
 ```
+
+## ubuntu
+
+defaults 2cnn cnn-7ed76a006e2678d5 - val mrr 0.632769
+
+no dropout - more promising (2nd epoch 0.659069), no final results
