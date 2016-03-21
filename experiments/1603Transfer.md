@@ -68,7 +68,12 @@ Baseline (AnsselRNN) trained on yodaqa only, with dropout 0 ay_1rnnd0_s2p1tdot -
 
 Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 ay_1rnn_i12d12_s2p1tdot - 0.351717 (95% [0.343524, 0.359910]).
 
-Transfer learning baseline - ay_1rnn_i45d45_s2p1tdot - TODO
+8x (TODO 8 more, then update paper) Transfer learning baseline (trained on yodaqa only), dropout 4/5 like normal config ay_1rnn_i45d45_s2p1tdot - 0.350665 (95% [0.336821, 0.364508]):
+
+```
+10783017.arien.ics.muni.cz.ay_1rnn_i45d45_s2p1tdot etc.
+[0.348711, 0.317360, 0.363682, 0.342676, 0.358955, 0.377087, 0.354354, 0.342493, ]
+```
 
 12x uay10648965rn8_i12d12t - 0.423714 (95% [0.401674, 0.445754]):
 
@@ -93,7 +98,7 @@ Transfer learning baseline - ay_1rnn_i45d45_s2p1tdot - TODO
 [0.465015, 0.448980, 0.479760, 0.478839, 0.424187, 0.513608, 0.553039, 0.454582, 0.443496, 0.429073, 0.468391, 0.457913, 0.480083, 0.506280, 0.467149, 0.474921, ]
 ```
 
-4x uay10648965rn8_i0d0t_rmsprop - 0.493405 (95% [0.470097, 0.516714]):
+4x (TODO 16x) uay10648965rn8_i0d0t_rmsprop - 0.493405 (95% [0.470097, 0.516714]):
 
 ```
 10785252.arien.ics.muni.cz.uay10648965rn8_i0d0t_rmsprop etc.
@@ -105,33 +110,13 @@ But very importantly, the trained weights either are or aren't conditioned to de
 
 What is we disable retraining of some pieces?  It's not helpful...
 
-8x uay10648965rn8_i0d0t_Femb - 0.455584 (95% [0.435480, 0.475688]):
+1x "fix_layers": "['emb']" - 0.518032
 
-```
-10783321.arien.ics.muni.cz.uay10648965rn8_i0d0t_Femb etc.
-[0.485578, 0.479378, 0.442506, 0.430708, 0.439433, 0.488327, 0.423376, 0.455367, ]
-```
+1x "fix_layers": "['emb', 'rnnf', 'rnnb']" - 0.455826
 
-8x uay10648965rn8_i0d0t_Fembrnn - 0.452705 (95% [0.426608, 0.478803]):
+1x "fix_layers": "['emb', 'proj']" - 0.494696
 
-```
-10783329.arien.ics.muni.cz.uay10648965rn8_i0d0t_Fembrnn etc.
-[0.466521, 0.385836, 0.465697, 0.447388, 0.437960, 0.459286, 0.504398, 0.454555, ]
-```
-
-8x uay10648965rn8_i0d0t_Fembproj - 0.470526 (95% [0.460340, 0.480711]):
-
-```
-10783362.arien.ics.muni.cz.uay10648965rn8_i0d0t_Fembproj etc.
-[0.471958, 0.487768, 0.474600, 0.464810, 0.446978, 0.484978, 0.461867, 0.471247, ]
-```
-
-8x uay10648965rn8_i0d0t_Frnn - 0.462510 (95% [0.434327, 0.490694]):
-
-```
-10783370.arien.ics.muni.cz.uay10648965rn8_i0d0t_Frnn etc.
-[0.476891, 0.443543, 0.474633, 0.479821, 0.458619, 0.521861, 0.448013, 0.396701, ]
-```
+1x "fix_layers": "['rnnf', 'rnnb']" - 0.471188
 
 wang: baseline MRR 0.842155
 
@@ -180,17 +165,17 @@ Baseline (without pretraining) - TODO
 
 wang untrained MRR 0.768242
 
-1x above (inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 "fix_layers=['emb', 'rnnf', 'rnnb']" "opt='rmsprop'") on wang (attn1511-4033621cc636bab1) - 0.822308
+1x above (inp_e_dropout=0 dropout=0 cdim=1/2 ptscorer=B.dot_ptscorer sdim=1/2 "opt='rmsprop'") on wang (attn1511-4033621cc636bab1) - 0.822308
 
 1x above + epoch_fract=1/8 (attn1511-3389ef1cd1a79ca4) - 0.842308
 
-1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb']" (attn1511--82ea9b99d6401ac) - 0.834872
+1x above (w/ epoch_fract=1/8 ),  (attn1511--82ea9b99d6401ac) - 0.834872
 
-1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb', 'e0c', 'e1c']" (attn1511--204bfdeed994d170, attn1511--204bfdeed994d170) - 0.833077, 0.851795
+1x above (w/ epoch_fract=1/8 ),  (attn1511--204bfdeed994d170, attn1511--204bfdeed994d170) - 0.833077, 0.851795
 
-1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb', 'e0c', 'e1c']", adam (attn1511--309a8fcfd0b885cb) - 0.872308
+1x above (w/ epoch_fract=1/8 ),  (attn1511-39d39c15dc15bda2) - 0.835641
 
-1x above (w/ epoch_fract=1/8 ), "fix_layers=['emb', 'rnnf', 'rnnb', 'e0c', 'e1c']", rmsprop again (attn1511-39d39c15dc15bda2) - 0.835641
+1x above (w/ epoch_fract=1/8 ), adam (attn1511--309a8fcfd0b885cb) - 0.872308
 
 8x uaw10649016a51d0_rmsprop - 0.855185 (95% [0.846702, 0.863668]):
 
@@ -207,9 +192,33 @@ A different base model ``10649015.arien.ics.muni.cz.a51d0_sCdot`` (attn1511--156
 
 Baseline (without pretraining) - TODO (not wip)
 
-Retrained, no dropout (attn1511--4d8cc9688816c65) - 0.456923
+4x Retrained, no dropout uay1078460_2a51d0_s12c1 - 0.479510 (95% [0.444088, 0.514932]):
 
-"fix_layers=['emb', 'rnnf', 'rnnb']" attn1511--4194fdb44eb263a6 - 0.528661
+```
+10792075.arien.ics.muni.cz.uay1078460_2a51d0_s12c1 etc.
+[0.490090, 0.482423, 0.443009, 0.502519, ]
+```
+
+4x ``"fix_layers=['emb', 'rnnf', 'rnnb']"`` uay1078460_2a51d0_s12c1_Fembrnn - 0.461159 (95% [0.407030, 0.515288]):
+
+```
+10792077.arien.ics.muni.cz.uay1078460_2a51d0_s12c1_Fembrnn etc.
+[0.469608, 0.469617, 0.499304, 0.406107, ]
+```
 
 above + rmsprop - 0.503849
 
+### cdim=3, MLP
+
+A yet another base model that should be closer to good performance on ay - ``10791244.arien.ics.muni.cz.u2a51d0_s12c3a1D1`` (attn1511--6d309aea043d0d0a):
+
+	{"Ddim": "1", "adim": "1", "attn_mode": "sum", "batch_size": "192", "cdim": "3", "cfiltlen": "3", "cnnact": "tanh", "cnninit": "glorot_uniform", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "focus_act": "softmax", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "pool_layer": "<class 'keras.layers.convolutional.MaxPooling1D'>", "project": "True", "ptscorer": "<function mlp_ptscorer at 0x8e6c488>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "0.5"}
+
+4x baseline (whtout pretraining) ay_2a51d0_s12c3a1D1 - 0.473913 (95% [0.446784, 0.501043]):
+
+```
+10792018.arien.ics.muni.cz.ay_2a51d0_s12c3a1D1 etc.
+[0.502280, 0.472003, 0.462177, 0.459193, ]
+```
+
+retrained: TODO
