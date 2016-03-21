@@ -5,8 +5,8 @@ We try to train our model on a task with a lot of data, then try to apply it
 to a task with smaller dataset.  The final goal is to train a universal model
 for sentence-based semantic reasoning...
 
-Ubuntu Dialog RNN
------------------
+Ubuntu Dialog RNN on Anssel
+---------------------------
 
 Train RNN on Ubuntu Dialog, apply it in other contexts...
 
@@ -127,8 +127,8 @@ wang: baseline MRR 0.842155
 [0.878205, 0.873077, 0.869231, 0.870147, 0.866667, 0.866667, 0.875641, 0.883333, ]
 ```
 
-Ubuntu Dialog attn1511
-----------------------
+Ubuntu Dialog attn1511 on Anssel
+--------------------------------
 
 ### cdim=1/2
 
@@ -222,3 +222,33 @@ A yet another base model that should be closer to good performance on ay - ``107
 ```
 
 retrained: TODO
+
+Ubuntu Dialog RNN on Para
+-------------------------
+
+Baseline: TODO
+
+Transfer:
+
+	$ python tools/ubuntu_para_transfer.py rnn ubu-weights-rnn--23fa2eff7cda310d-bestval.h5 data/anssel/ubuntu/v2-vocab.pickle data/para/msr/msr-para-train.tsv data/para/msr/msr-para-val.tsv pdim=1 "pact='tanh'" ptscorer=B.dot_ptscorer inp_e_dropout=0 dropout=0  "loss='binary_crossentropy'"
+	RunID: rnn-1ccc561a2702b636  ({"Ddim": "2", "balance_class": "True", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "opt": "adam", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0xb296050>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"})
+
+para Val (bef. train) Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.000000), bal 0.500000;  F-Score: 0.817967
+
+para Val Accuracy: raw 0.726000 (y=0 0.337662, y=1 0.898844), bal 0.618253;  F-Score: 0.819499
+
+"fix_layers=['emb', 'rnnf', 'rnnb']" para Val Accuracy: raw 0.718000 (y=0 0.415584, y=1 0.852601), bal 0.634093;  F-Score: 0.807114
+
+Ubuntu Dialog RNN on STS
+------------------------
+
+Baseline: TODO
+
+Transfer:
+
+	$ python tools/ubuntu_sts_transfer.py rnn ubu-weights-rnn--23fa2eff7cda310d-bestval.h5 data/anssel/ubuntu/v2-vocab.pickle data/sts/semeval-sts/all/201[-4].[^t]* -- data/sts/semeval-sts/all/2014.tweet-news.test.tsv -- pdim=1 "pact='tanh'" ptscorer=B.dot_ptscorer inp_e_dropout=0 dropout=0
+	RunID: rnn-7ccbf7865c8be68c  ({"Ddim": "2", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "categorical_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "opt": "adam", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0x8db7b90>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"})
+
+sts Val (bef. train) Pearson: -0.640768
+
+Uh, it's weird... TODO!
