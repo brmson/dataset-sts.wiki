@@ -146,4 +146,6 @@ Most notably, this has internal dropout as 1/2 instead of 4/5.
 
 defaults 2cnn cnn-7ed76a006e2678d5 - val mrr 0.632769
 
-no dropout - more promising (2nd epoch 0.659069), no final results
+no dropout 2cnn cnn-16638a423c5805db - val mrr 0.694954
+
+p1dot 2cnn cnn-1fe3d2dfa9f40a61 - val mrr 0.718287
