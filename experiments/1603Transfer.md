@@ -75,6 +75,11 @@ Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 ay_1rnn_i12d12_s2p
 [0.348711, 0.317360, 0.363682, 0.342676, 0.358955, 0.377087, 0.354354, 0.342493, ]
 ```
 
+16x 10811065.arien.ics.muni.cz.fay_1rnn_i45d45_s2p1tdot:
+
+| rnn                      | 0.416619    | 0.362691 | 0.212844 | 0.291209 | ``inp_e_dropout=4/5`` ``dropout=4/5`` ``pact='tanh'`` ``ptscorer=B.dot_ptscorer`` ``sdim=2`` ``pdim=1``
+|                          |±0.034087    |±0.009861 |±0.003946 |±0.008295 |
+
 12x uay10648965rn8_i12d12t - 0.423714 (95% [0.401674, 0.445754]):
 
 ```
@@ -118,7 +123,33 @@ What is we disable retraining of some pieces?  It's not helpful...
 
 1x "fix_layers": "['rnnf', 'rnnb']" - 0.471188
 
-wang: baseline MRR 0.842155
+6x ``uay10649016rnnd0_bal_bs64`` ``batch_size=64`` - 0.405369 (95% [0.384242, 0.426495]):
+
+```
+10844362.arien.ics.muni.cz.uay10649016rnnd0_bal_bs64 etc.
+[0.394852, 0.446976, 0.394852, 0.387728, 0.394852, 0.412951, ]
+```
+8x ``uay10649016rnnd0_bal`` ``balance_class=True`` - 0.419230 (95% [0.395379, 0.443081]):
+
+```
+10844363.arien.ics.muni.cz.uay10649016rnnd0_bal etc.
+[0.394852, 0.414324, 0.394852, 0.439570, 0.394852, 0.473074, 0.394852, 0.447466, ]
+```
+8x uay10649016rnnd0 - 0.413023 (95% [0.391403, 0.434643]):
+
+```
+10844364.arien.ics.muni.cz.uay10649016rnnd0 etc.
+[0.394852, 0.442428, 0.394852, 0.455617, 0.394852, 0.439347, 0.394852, 0.387382, ]
+```
+
+8x uay10649016rnn_i12d12 - 0.392595 (95% [0.385837, 0.399354]):
+
+```
+10844365.arien.ics.muni.cz.uay10649016rnn_i12d12 etc.
+[0.394852, 0.407950, 0.394852, 0.381887, 0.394852, 0.380351, 0.394852, 0.391167, ]
+```
+
+**wang:** baseline MRR 0.842155
 
 8x uaw10648965rn8_i0d0t_rmsprop - 0.872871 (95% [0.868261, 0.877481]):
 
@@ -221,7 +252,12 @@ A yet another base model that should be closer to good performance on ay - ``107
 [0.502280, 0.472003, 0.462177, 0.459193, ]
 ```
 
-retrained: TODO
+4x retrained uay10791244_2a51d0_s12c3a1D1 - 0.453239 (95% [0.424928, 0.481551]):
+
+```
+10811029.arien.ics.muni.cz.uay10791244_2a51d0_s12c3a1D1 etc.
+[0.477960, 0.427921, 0.450896, 0.456180, ]
+```
 
 Ubuntu Dialog RNN on Para
 -------------------------
