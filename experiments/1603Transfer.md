@@ -123,7 +123,32 @@ What is we disable retraining of some pieces?  It's not helpful...
 
 1x "fix_layers": "['rnnf', 'rnnb']" - 0.471188
 
+**wang:** baseline MRR 0.842155
+
+8x uaw10648965rn8_i0d0t_rmsprop - 0.872871 (95% [0.868261, 0.877481]):
+
+```
+10785261.arien.ics.muni.cz.uaw10648965rn8_i0d0t_rmsprop etc.
+[0.878205, 0.873077, 0.869231, 0.870147, 0.866667, 0.866667, 0.875641, 0.883333, ]
+```
+
+### Reproducing with transfer.py
+
+We have trouble reproducing the 0.471582 result with updated transfer.py.
+NOTE: 10649016 in these job names really means 10648965 - we use the
+rnn--23fa2eff7cda310d weights, not a51 weights.
+
+All jobs below include ``adapt_ubuntu=True`` implicitly.
+
+Baseline (also having spad=80):
+
+	{"Ddim": "2", "balance_class": "True", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0x9ff6230>", "mlpsum": "sum", "nb_epoch": "16", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0x9feeaa0>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"}
+
+Reproducing with:
+
 6x ``uay10649016rnnd0_bal_bs64`` ``batch_size=64`` - 0.405369 (95% [0.384242, 0.426495]):
+
+	{"Ddim": "2", "balance_class": "True", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0xb34da28>", "mlpsum": "sum", "nb_epoch": "16", "nb_runs": "3", "opt": "adam", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0xb34d758>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"}
 
 ```
 10844362.arien.ics.muni.cz.uay10649016rnnd0_bal_bs64 etc.
@@ -149,13 +174,32 @@ What is we disable retraining of some pieces?  It's not helpful...
 [0.394852, 0.407950, 0.394852, 0.381887, 0.394852, 0.380351, 0.394852, 0.391167, ]
 ```
 
-**wang:** baseline MRR 0.842155
-
-8x uaw10648965rn8_i0d0t_rmsprop - 0.872871 (95% [0.868261, 0.877481]):
+16x R8_uay10649016rnnd0_bal - 0.424583 (95% [0.407953, 0.441213]):
 
 ```
-10785261.arien.ics.muni.cz.uaw10648965rn8_i0d0t_rmsprop etc.
-[0.878205, 0.873077, 0.869231, 0.870147, 0.866667, 0.866667, 0.875641, 0.883333, ]
+10846044.arien.ics.muni.cz.R8_uay10649016rnnd0_bal etc.
+[0.394852, 0.437152, 0.394852, 0.449015, 0.394852, 0.445558, 0.394852, 0.477646, 0.394852, 0.448559, 0.394852, 0.471816, 0.394852, 0.461064, 0.394852, 0.443704, ]
+```
+
+16x R8_uay10649016rnnd0_bal_adaptF - 0.436658 (95% [0.426948, 0.446367]):
+
+```
+10846045.arien.ics.muni.cz.R8_uay10649016rnnd0_bal_adaptF etc.
+[0.422342, 0.438729, 0.422342, 0.450851, 0.422342, 0.423810, 0.422342, 0.463053, 0.422342, 0.477556, 0.422342, 0.453520, 0.422342, 0.462072, 0.422342, 0.438196, ]
+```
+
+16x R8_uay10649016rn80d0_bal - 0.435047 (95% [0.415988, 0.454106]):
+
+```
+10846046.arien.ics.muni.cz.R8_uay10649016rn80d0_bal etc.
+[0.400210, 0.468906, 0.400210, 0.478233, 0.400210, 0.451514, 0.400210, 0.474760, 0.400210, 0.488235, 0.400210, 0.471804, 0.400210, 0.453362, 0.400210, 0.472254, ]
+```
+
+1x R8_uay10649016rnnd0_bal_rmsprop - 0.394852 (95% [nan, nan]):
+
+```
+10846089.arien.ics.muni.cz.R8_uay10649016rnnd0_bal_rmsprop etc.
+[0.394852, ]
 ```
 
 Ubuntu Dialog attn1511 on Anssel
