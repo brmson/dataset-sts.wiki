@@ -77,6 +77,8 @@ Baseline (AnsselRNN) trained on yodaqa only, with dropout 1/2 ay_1rnn_i12d12_s2p
 
 16x 10811065.arien.ics.muni.cz.fay_1rnn_i45d45_s2p1tdot:
 
+| Model                    | trainAllMRR | devMRR   | testMAP  | testMRR  | settings
+|--------------------------|-------------|----------|----------|----------|---------
 | rnn                      | 0.416619    | 0.362691 | 0.212844 | 0.291209 | ``inp_e_dropout=4/5`` ``dropout=4/5`` ``pact='tanh'`` ``ptscorer=B.dot_ptscorer`` ``sdim=2`` ``pdim=1``
 |                          |±0.034087    |±0.009861 |±0.003946 |±0.008295 |
 
@@ -134,7 +136,6 @@ What is we disable retraining of some pieces?  It's not helpful...
 
 ### Reproducing with transfer.py
 
-We have trouble reproducing the 0.471582 result with updated transfer.py.
 NOTE: 10649016 in these job names really means 10648965 - we use the
 rnn--23fa2eff7cda310d weights, not a51 weights.
 
@@ -144,63 +145,57 @@ Baseline (also having spad=80):
 
 	{"Ddim": "2", "balance_class": "True", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0x9ff6230>", "mlpsum": "sum", "nb_epoch": "16", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0x9feeaa0>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"}
 
-Reproducing with:
-
-6x ``uay10649016rnnd0_bal_bs64`` ``batch_size=64`` - 0.405369 (95% [0.384242, 0.426495]):
-
-	{"Ddim": "2", "balance_class": "True", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "<function ranknet at 0xb34da28>", "mlpsum": "sum", "nb_epoch": "16", "nb_runs": "3", "opt": "adam", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0xb34d758>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"}
+3x ``uay10649016rnnd0_bal_bs64`` ``batch_size=64``- 0.415885 (95% [0.355578, 0.476192]):
 
 ```
 10844362.arien.ics.muni.cz.uay10649016rnnd0_bal_bs64 etc.
-[0.394852, 0.446976, 0.394852, 0.387728, 0.394852, 0.412951, ]
+[0.446976, 0.387728, 0.412951, ]
 ```
-8x ``uay10649016rnnd0_bal`` ``balance_class=True`` - 0.419230 (95% [0.395379, 0.443081]):
+
+4x ``uay10649016rnnd0_bal`` ``balance_class=True`` - 0.443608 (95% [0.410259, 0.476958]):
 
 ```
 10844363.arien.ics.muni.cz.uay10649016rnnd0_bal etc.
-[0.394852, 0.414324, 0.394852, 0.439570, 0.394852, 0.473074, 0.394852, 0.447466, ]
+[0.414324, 0.439570, 0.473074, 0.447466, ]
 ```
-8x uay10649016rnnd0 - 0.413023 (95% [0.391403, 0.434643]):
+
+4x uay10649016rnnd0 - 0.431194 (95% [0.389786, 0.472601]):
 
 ```
 10844364.arien.ics.muni.cz.uay10649016rnnd0 etc.
-[0.394852, 0.442428, 0.394852, 0.455617, 0.394852, 0.439347, 0.394852, 0.387382, ]
+[0.442428, 0.455617, 0.439347, 0.387382, ]
 ```
 
-8x uay10649016rnn_i12d12 - 0.392595 (95% [0.385837, 0.399354]):
+4x uay10649016rnn_i12d12 - 0.390339 (95% [0.372871, 0.407807]):
 
 ```
 10844365.arien.ics.muni.cz.uay10649016rnn_i12d12 etc.
-[0.394852, 0.407950, 0.394852, 0.381887, 0.394852, 0.380351, 0.394852, 0.391167, ]
+[0.407950, 0.381887, 0.380351, 0.391167, ]
 ```
 
-16x R8_uay10649016rnnd0_bal - 0.424583 (95% [0.407953, 0.441213]):
+8x R8_uay10649016rnnd0_bal - (pre-training 0.394852) 0.454314 (95% [0.443093, 0.465535]):
 
 ```
 10846044.arien.ics.muni.cz.R8_uay10649016rnnd0_bal etc.
-[0.394852, 0.437152, 0.394852, 0.449015, 0.394852, 0.445558, 0.394852, 0.477646, 0.394852, 0.448559, 0.394852, 0.471816, 0.394852, 0.461064, 0.394852, 0.443704, ]
+[0.437152, 0.449015, 0.445558, 0.477646, 0.448559, 0.471816, 0.461064, 0.443704, ]
 ```
 
-16x R8_uay10649016rnnd0_bal_adaptF - 0.436658 (95% [0.426948, 0.446367]):
+8x R8_uay10649016rnnd0_bal_adaptF - (pre-training 0.422342) 0.450973 (95% [0.437645, 0.464302]):
 
 ```
 10846045.arien.ics.muni.cz.R8_uay10649016rnnd0_bal_adaptF etc.
-[0.422342, 0.438729, 0.422342, 0.450851, 0.422342, 0.423810, 0.422342, 0.463053, 0.422342, 0.477556, 0.422342, 0.453520, 0.422342, 0.462072, 0.422342, 0.438196, ]
+[0.438729, 0.450851, 0.423810, 0.463053, 0.477556, 0.453520, 0.462072, 0.438196, ]
 ```
 
-16x R8_uay10649016rn80d0_bal - 0.435047 (95% [0.415988, 0.454106]):
+8x R8_uay10649016rn80d0_bal - (pre-training 0.400210) 0.469884 (95% [0.460301, 0.479466]):
 
 ```
 10846046.arien.ics.muni.cz.R8_uay10649016rn80d0_bal etc.
-[0.400210, 0.468906, 0.400210, 0.478233, 0.400210, 0.451514, 0.400210, 0.474760, 0.400210, 0.488235, 0.400210, 0.471804, 0.400210, 0.453362, 0.400210, 0.472254, ]
+[0.468906, 0.478233, 0.451514, 0.474760, 0.488235, 0.471804, 0.453362, 0.472254, ]
 ```
 
-1x R8_uay10649016rnnd0_bal_rmsprop - 0.394852 (95% [nan, nan]):
+So it seems that a lot of the effect might have been just changing spad=60 to spad=80 - TODO remeasure 2rn80_i45d45_p1dot.
 
-```
-10846089.arien.ics.muni.cz.R8_uay10649016rnnd0_bal_rmsprop etc.
-[0.394852, ]
-```
 
 Ubuntu Dialog attn1511 on Anssel
 --------------------------------
@@ -306,18 +301,59 @@ A yet another base model that should be closer to good performance on ay - ``107
 Ubuntu Dialog RNN on Para
 -------------------------
 
-Baseline: TODO
+### Baselines
 
-Transfer:
+8x R8_pm_rnnd0_p1dot - 0.825014 (95% [0.823182, 0.826846]):
 
-	$ python tools/ubuntu_para_transfer.py rnn ubu-weights-rnn--23fa2eff7cda310d-bestval.h5 data/anssel/ubuntu/v2-vocab.pickle data/para/msr/msr-para-train.tsv data/para/msr/msr-para-val.tsv pdim=1 "pact='tanh'" ptscorer=B.dot_ptscorer inp_e_dropout=0 dropout=0  "loss='binary_crossentropy'"
-	RunID: rnn-1ccc561a2702b636  ({"Ddim": "2", "balance_class": "True", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "epoch_fract": "0.25", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "opt": "adam", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0xb296050>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"})
+```
+10846052.arien.ics.muni.cz.R8_pm_rnnd0_p1dot etc.
+[0.822115, 0.828331, 0.825511, 0.823245, 0.824519, 0.827918, 0.822542, 0.825930, ]
+```
 
-para Val (bef. train) Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.000000), bal 0.500000;  F-Score: 0.817967
+8x R8_pm_rnnd0_p1dot_bal - 0.825015 (95% [0.821727, 0.828304]):
 
-para Val Accuracy: raw 0.726000 (y=0 0.337662, y=1 0.898844), bal 0.618253;  F-Score: 0.819499
+```
+10846053.arien.ics.muni.cz.R8_pm_rnnd0_p1dot_bal etc.
+[0.827503, 0.822249, 0.826667, 0.826245, 0.825980, 0.831902, 0.820950, 0.818627, ]
+```
 
-"fix_layers=['emb', 'rnnf', 'rnnb']" para Val Accuracy: raw 0.718000 (y=0 0.415584, y=1 0.852601), bal 0.634093;  F-Score: 0.807114
+8x R8_pm_rnn_p1dot - 0.820158 (95% [0.817793, 0.822523]):
+
+```
+10846054.arien.ics.muni.cz.R8_pm_rnn_p1dot etc.
+[0.823810, 0.817967, 0.817967, 0.817967, 0.817967, 0.823810, 0.817967, 0.823810, ]
+```
+
+### Transfer
+
+NOTE: 10649016 in these job names really means 10648965 - we use the
+rnn--23fa2eff7cda310d weights, not a51 weights.
+
+Pre-training Transfer Evaluation
+data/para/msr/msr-para-train.tsv Accuracy: raw 0.673098 (y=0 0.000000, y=1 1.000000), bal 0.500000;  F-Score: 0.804613
+data/para/msr/msr-para-val.tsv Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.000000), bal 0.500000;  F-Score: 0.817967
+
+7x R8_upm10649016rnnd0_bal - 0.807646 (95% [0.794320, 0.820972]):
+
+```
+10846086.arien.ics.muni.cz.R8_upm10649016rnnd0_bal etc.
+[0.823529, 0.821138, 0.787795, 0.814815, 0.792666, 0.819974, 0.793605, ]
+```
+
+6x R8_upm10649016rnnd0 - 0.817920 (95% [0.813494, 0.822346]):
+
+```
+10846087.arien.ics.muni.cz.R8_upm10649016rnnd0 etc.
+[0.816000, 0.820996, 0.823681, 0.815217, 0.820513, 0.811111, ]
+```
+
+6x R8_upm10649016rnnd0_bal_adaptF - 0.824848 (95% [0.821708, 0.827989]):
+
+```
+10846085.arien.ics.muni.cz.R8_upm10649016rnnd0_bal_adaptF etc.
+[0.823810, 0.824791, 0.822249, 0.823245, 0.823671, 0.831325, ]
+```
+
 
 Ubuntu Dialog RNN on STS
 ------------------------
