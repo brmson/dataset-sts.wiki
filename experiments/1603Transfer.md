@@ -220,7 +220,41 @@ it seems that a lot of the effect might have been just changing spad=60 to spad=
 
 Not confirmed.  80-token spad is beneficial only in transfer learning.
 
-TODO: Ok, what about combining rn80 + rmsprop, and non-transfer rmsprop baseline?
+Is rmsprop generally better?
+
+8x R_ay_2rnn_i45d45_p1dot_rmsprop - 0.346303 (95% [0.331153, 0.361454]):
+
+```
+10866178.arien.ics.muni.cz.R_ay_2rnn_i45d45_p1dot_rmsprop etc.
+[0.391169, 0.335013, 0.347051, 0.345706, 0.343806, 0.345807, 0.332839, 0.329036, ]
+```
+
+8x R_ay_2rn80_i45d45_p1dot_rmsprop - 0.343307 (95% [0.333689, 0.352925]):
+
+```
+10866179.arien.ics.muni.cz.R_ay_2rn80_i45d45_p1dot_rmsprop etc.
+[0.333199, 0.355873, 0.344276, 0.338909, 0.348613, 0.344083, 0.321559, 0.359942, ]
+```
+
+Not confirmed either, seems like ADAM is fine outside of transfer learning.
+
+Final combination - rmsprop + rn80!
+
+8x R_uay10649016rn80d0_bal_rmsprop - 0.507310 (95% [0.491331, 0.523289]):
+
+```
+10866180.arien.ics.muni.cz.R_uay10649016rn80d0_bal_rmsprop etc.
+[0.505906, 0.513924, 0.492741, 0.533375, 0.518594, 0.515935, 0.512592, 0.465411, ]
+```
+
+For final evaluation, we will consider:
+
+  * R_ay_2rnn_i45d45_p1dot
+  * R8_uay10649016rnnd0_bal_rmsprop
+  * R8_uay10649016rn80d0_bal_rmsprop
+
+It's an open question whether we should mud things down with rn80 for
+publication.
 
 
 Ubuntu Dialog attn1511 on Anssel
@@ -387,7 +421,14 @@ data/para/msr/msr-para-val.tsv Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.00000
 [0.822830, 0.822830, 0.825359, 0.818074, 0.825776, 0.821853, 0.826506, 0.822830, 0.823671, 0.825776, 0.820878, 0.821853, 0.827503, 0.824242, 0.826087, 0.822830, ]
 ```
 
-TODO rmsprop, rn80
+16x Rf_upm10649016rnnd0_adaptF_rmsprop - 0.828242 (95% [0.826436, 0.830047]):
+
+```
+10866217.arien.ics.muni.cz.Rf_upm10649016rnnd0_adaptF_rmsprop etc.
+[0.832328, 0.827751, 0.827751, 0.820878, 0.824791, 0.830732, 0.823389, 0.835351, 0.829916, 0.829736, 0.826762, 0.830732, 0.826347, 0.828331, 0.827338, 0.829736, ]
+```
+
+TODO rn80
 
 
 Ubuntu Dialog RNN on STS
@@ -408,6 +449,13 @@ Should we also rebenchmark the whole STS without dropout?
 ```
 10854139.arien.ics.muni.cz.R_si_rnn_p1 etc.
 [0.713723, 0.709019, 0.649515, 0.678928, 0.707875, 0.693157, 0.640828, 0.682211, ]
+```
+
+8x R_si_rnn_i12d12_p1 - 0.777522 (95% [0.771284, 0.783759]):
+
+```
+10866213.arien.ics.muni.cz.R_si_rnn_i12d12_p1 etc.
+[0.764883, 0.785849, 0.775949, 0.782981, 0.783536, 0.766112, 0.779866, 0.780997, ]
 ```
 
 8x R_si_rnnd0_p1 - 0.765223 (95% [0.760652, 0.769794]):
@@ -435,4 +483,13 @@ Should we also rebenchmark the whole STS without dropout?
 
 Promising but not that dramatic.
 
-TODO: Try rmsprop, rn80.
+12x R8_usi10649016rnnd0_rmsprop - 0.754339 (95% [0.745182, 0.763495]):
+
+```
+10866215.arien.ics.muni.cz.R8_usi10649016rnnd0_rmsprop etc.
+[0.773434, 0.744246, 0.739576, 0.757936, 0.741220, 0.737015, 0.769254, 0.761268, 0.744715, 0.783167, 0.756925, 0.743308, ]
+```
+
+Interesting, RMSprop seems to work well for anssel but not for STS?!
+
+TODO: Try rn80.
