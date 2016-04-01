@@ -187,6 +187,13 @@ Baseline (also having spad=80):
 [0.438729, 0.450851, 0.423810, 0.463053, 0.477556, 0.453520, 0.462072, 0.438196, ]
 ```
 
+8x R8_uay10649016rnnd0_bal_rmsprop - 0.491773 (95% [0.467655, 0.515892]):
+
+```
+10854143.arien.ics.muni.cz.R8_uay10649016rnnd0_bal_rmsprop etc.
+[0.545419, 0.497820, 0.443712, 0.492631, 0.486939, 0.479826, 0.468843, 0.518997, ]
+```
+
 8x R8_uay10649016rn80d0_bal - (pre-training 0.400210) 0.469884 (95% [0.460301, 0.479466]):
 
 ```
@@ -194,7 +201,26 @@ Baseline (also having spad=80):
 [0.468906, 0.478233, 0.451514, 0.474760, 0.488235, 0.471804, 0.453362, 0.472254, ]
 ```
 
-So it seems that a lot of the effect might have been just changing spad=60 to spad=80 - TODO remeasure 2rn80_i45d45_p1dot.
+Aside of rmsprop (which should do a better job not to destabilize the weights too much),
+it seems that a lot of the effect might have been just changing spad=60 to spad=80, let's see:
+
+8x R_ay_2rnn_i45d45_p1dot (also THE DEFINITE NON-TRANSFER BASELINE) - 0.346959 (95% [0.328205, 0.365713]):
+
+```
+10854177.arien.ics.muni.cz.R_ay_2rnn_i45d45_p1dot etc.
+[0.331217, 0.380730, 0.352043, 0.347724, 0.352377, 0.308311, 0.328785, 0.374485, ]
+```
+
+8x R_ay_2rn80_i45d45_p1dot - 0.330107 (95% [0.319037, 0.341176]):
+
+```
+10854945.arien.ics.muni.cz.R_ay_2rn80_i45d45_p1dot etc.
+[0.305120, 0.351810, 0.345520, 0.329639, 0.332048, 0.323997, 0.326613, 0.326106, ]
+```
+
+Not confirmed.  80-token spad is beneficial only in transfer learning.
+
+TODO: Ok, what about combining rn80 + rmsprop, and non-transfer rmsprop baseline?
 
 
 Ubuntu Dialog attn1511 on Anssel
@@ -340,13 +366,6 @@ data/para/msr/msr-para-val.tsv Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.00000
 [0.823529, 0.821138, 0.787795, 0.814815, 0.792666, 0.819974, 0.793605, ]
 ```
 
-6x R8_upm10649016rnnd0 - 0.817920 (95% [0.813494, 0.822346]):
-
-```
-10846087.arien.ics.muni.cz.R8_upm10649016rnnd0 etc.
-[0.816000, 0.820996, 0.823681, 0.815217, 0.820513, 0.811111, ]
-```
-
 6x R8_upm10649016rnnd0_bal_adaptF - 0.824848 (95% [0.821708, 0.827989]):
 
 ```
@@ -354,17 +373,66 @@ data/para/msr/msr-para-val.tsv Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.00000
 [0.823810, 0.824791, 0.822249, 0.823245, 0.823671, 0.831325, ]
 ```
 
+6x R8_upm10649016rnnd0 - 0.817920 (95% [0.813494, 0.822346]):
+
+```
+10846087.arien.ics.muni.cz.R8_upm10649016rnnd0 etc.
+[0.816000, 0.820996, 0.823681, 0.815217, 0.820513, 0.811111, ]
+```
+
+16x Rf_upm10649016rnnd0_adaptF - 0.823681 (95% [0.822423, 0.824939]):
+
+```
+10854137.arien.ics.muni.cz.Rf_upm10649016rnnd0_adaptF etc.
+[0.822830, 0.822830, 0.825359, 0.818074, 0.825776, 0.821853, 0.826506, 0.822830, 0.823671, 0.825776, 0.820878, 0.821853, 0.827503, 0.824242, 0.826087, 0.822830, ]
+```
+
+TODO rmsprop, rn80
+
 
 Ubuntu Dialog RNN on STS
 ------------------------
 
-Baseline: TODO
+NOTE: 10649016 in these job names really means 10648965 - we use the
+rnn--23fa2eff7cda310d weights, not a51 weights.
 
-Transfer:
+### Non-transfer baselines
 
-	$ python tools/ubuntu_sts_transfer.py rnn ubu-weights-rnn--23fa2eff7cda310d-bestval.h5 data/anssel/ubuntu/v2-vocab.pickle data/sts/semeval-sts/all/201[-4].[^t]* -- data/sts/semeval-sts/all/2014.tweet-news.test.tsv -- pdim=1 "pact='tanh'" ptscorer=B.dot_ptscorer inp_e_dropout=0 dropout=0
-	RunID: rnn-7ccbf7865c8be68c  ({"Ddim": "2", "batch_size": "64", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "categorical_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "opt": "adam", "pact": "tanh", "pdim": "1", "project": "True", "ptscorer": "<function dot_ptscorer at 0x8db7b90>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2"})
+Interestingly, they seem to be a lot better than the default configurations.
+Should we also rebenchmark the whole STS without dropout?
 
-sts Val (bef. train) Pearson: -0.640768
+(TODO - dropout 1/2)
 
-Uh, it's weird... TODO!
+8x R_si_rnn_p1 - 0.684407 (95% [0.663003, 0.705811]):
+
+```
+10854139.arien.ics.muni.cz.R_si_rnn_p1 etc.
+[0.713723, 0.709019, 0.649515, 0.678928, 0.707875, 0.693157, 0.640828, 0.682211, ]
+```
+
+8x R_si_rnnd0_p1 - 0.765223 (95% [0.760652, 0.769794]):
+
+```
+10854140.arien.ics.muni.cz.R_si_rnnd0_p1 etc.
+[0.771554, 0.762041, 0.760762, 0.772671, 0.760071, 0.757881, 0.765865, 0.770939, ]
+```
+
+### Transfer learning
+
+8x R8_usi10649016rnnd0 (pre-training 0.539569) - 0.784038 (95% [0.768561, 0.799516]):
+
+```
+10846084.arien.ics.muni.cz.R8_usi10649016rnnd0 etc.
+[0.803276, 0.761930, 0.777618, 0.797924, 0.749926, 0.783393, 0.802999, 0.795240, ]
+```
+
+8x R8_usi10649016rnnd0_adaptF - 0.791922 (95% [0.776863, 0.806981]):
+
+```
+10846083.arien.ics.muni.cz.R8_usi10649016rnnd0_adaptF etc.
+[0.810088, 0.766893, 0.802535, 0.815865, 0.799513, 0.796788, 0.777599, 0.766096, ]
+```
+
+Promising but not that dramatic.
+
+TODO: Try rmsprop, rn80.
