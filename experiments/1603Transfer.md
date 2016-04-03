@@ -187,11 +187,11 @@ Baseline (also having spad=80):
 [0.438729, 0.450851, 0.423810, 0.463053, 0.477556, 0.453520, 0.462072, 0.438196, ]
 ```
 
-8x R8_uay10649016rnnd0_bal_rmsprop - 0.491773 (95% [0.467655, 0.515892]):
+16x R_uay10649016rnnd0_bal_rmsprop - 0.493167 (95% [0.477519, 0.508814]):
 
 ```
-10854143.arien.ics.muni.cz.R8_uay10649016rnnd0_bal_rmsprop etc.
-[0.545419, 0.497820, 0.443712, 0.492631, 0.486939, 0.479826, 0.468843, 0.518997, ]
+10854143.arien.ics.muni.cz.R_uay10649016rnnd0_bal_rmsprop etc.
+[0.545419, 0.497820, 0.443712, 0.492631, 0.486939, 0.479826, 0.468843, 0.518997, 0.519491, 0.436954, 0.503086, 0.538933, 0.494675, 0.486779, 0.510493, 0.466071, ]
 ```
 
 8x R8_uay10649016rn80d0_bal - (pre-training 0.400210) 0.469884 (95% [0.460301, 0.479466]):
@@ -204,11 +204,11 @@ Baseline (also having spad=80):
 Aside of rmsprop (which should do a better job not to destabilize the weights too much),
 it seems that a lot of the effect might have been just changing spad=60 to spad=80, let's see:
 
-8x R_ay_2rnn_i45d45_p1dot (also THE DEFINITE NON-TRANSFER BASELINE) - 0.346959 (95% [0.328205, 0.365713]):
+16x R_ay_2rnn_i45d45_p1dot (also THE DEFINITE NON-TRANSFER BASELINE) - 0.343247 (95% [0.331021, 0.355473]):
 
 ```
 10854177.arien.ics.muni.cz.R_ay_2rnn_i45d45_p1dot etc.
-[0.331217, 0.380730, 0.352043, 0.347724, 0.352377, 0.308311, 0.328785, 0.374485, ]
+[0.331217, 0.380730, 0.352043, 0.347724, 0.352377, 0.308311, 0.328785, 0.374485, 0.331558, 0.376365, 0.320055, 0.337803, 0.312199, 0.376987, 0.324900, 0.336408, ]
 ```
 
 8x R_ay_2rn80_i45d45_p1dot - 0.330107 (95% [0.319037, 0.341176]):
@@ -240,21 +240,28 @@ Not confirmed either, seems like ADAM is fine outside of transfer learning.
 
 Final combination - rmsprop + rn80!
 
-8x R_uay10649016rn80d0_bal_rmsprop - 0.507310 (95% [0.491331, 0.523289]):
+16x R_uay10649016rn80d0_bal_rmsprop - 0.511896 (95% [0.503424, 0.520367]):
 
 ```
 10866180.arien.ics.muni.cz.R_uay10649016rn80d0_bal_rmsprop etc.
-[0.505906, 0.513924, 0.492741, 0.533375, 0.518594, 0.515935, 0.512592, 0.465411, ]
+[0.505906, 0.513924, 0.492741, 0.533375, 0.518594, 0.515935, 0.512592, 0.465411, 0.525206, 0.517539, 0.519326, 0.520393, 0.509710, 0.501880, 0.533287, 0.504509, ]
 ```
 
 For final evaluation, we will consider:
 
   * R_ay_2rnn_i45d45_p1dot
   * R8_uay10649016rnnd0_bal_rmsprop
-  * R8_uay10649016rn80d0_bal_rmsprop
+  * R_uay10649016rn80d0_bal_rmsprop
 
 It's an open question whether we should mud things down with rn80 for
 publication.
+
+| rnn                      | 0.389533    | 0.343247 | 0.207937 | 0.281507 | ``inp_e_dropout=4/5`` ``dropout=4/5`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` (``R_ay_2rnn_i45d45_p1dot``)
+|                          |±0.036806    |±0.012226 |±0.005489 |±0.009162 |
+| rnn                      | 0.600532    | 0.493167 | 0.300700 | 0.463808 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` (``R8_uay10649016rnnd0_bal_rmsprop``)
+|                          |±0.045585    |±0.015647 |±0.007871 |±0.011789 |
+| rnn                      | 0.619427    | 0.511896 | 0.310194 | 0.473334 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` (``R_uay10649016rn80d0_bal_rmsprop``)
+|                          |±0.022799    |±0.008472 |±0.004359 |±0.007336 |
 
 
 Ubuntu Dialog attn1511 on Anssel
@@ -377,6 +384,13 @@ Ubuntu Dialog RNN on Para
 [0.827503, 0.822249, 0.826667, 0.826245, 0.825980, 0.831902, 0.820950, 0.818627, ]
 ```
 
+8x R_pm_rnn_i12d12_p1dot - 0.825791 (95% [0.824419, 0.827162]):
+
+```
+10868745.arien.ics.muni.cz.R_pm_rnn_i12d12_p1dot etc.
+[0.825359, 0.823952, 0.824940, 0.827086, 0.824940, 0.829327, 0.826347, 0.824373, ]
+```
+
 8x R8_pm_rnn_p1dot - 0.820158 (95% [0.817793, 0.822523]):
 
 ```
@@ -407,21 +421,21 @@ data/para/msr/msr-para-val.tsv Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.00000
 [0.823810, 0.824791, 0.822249, 0.823245, 0.823671, 0.831325, ]
 ```
 
-6x R8_upm10649016rnnd0 - 0.817920 (95% [0.813494, 0.822346]):
+14x R8_upm10649016rnnd0 - 0.815770 (95% [0.808625, 0.822915]):
 
 ```
 10846087.arien.ics.muni.cz.R8_upm10649016rnnd0 etc.
-[0.816000, 0.820996, 0.823681, 0.815217, 0.820513, 0.811111, ]
+[0.816000, 0.820996, 0.823681, 0.815217, 0.820513, 0.811111, 0.831633, 0.825316, 0.821138, 0.791304, 0.814714, 0.824447, 0.819718, 0.784993, ]
 ```
 
-16x Rf_upm10649016rnnd0_adaptF - 0.823681 (95% [0.822423, 0.824939]):
+32x Rf_upm10649016rnnd0_adaptF - 0.823404 (95% [0.822550, 0.824258]):
 
 ```
 10854137.arien.ics.muni.cz.Rf_upm10649016rnnd0_adaptF etc.
-[0.822830, 0.822830, 0.825359, 0.818074, 0.825776, 0.821853, 0.826506, 0.822830, 0.823671, 0.825776, 0.820878, 0.821853, 0.827503, 0.824242, 0.826087, 0.822830, ]
+[0.822830, 0.822830, 0.825359, 0.818074, 0.825776, 0.821853, 0.826506, 0.822830, 0.823671, 0.825776, 0.820878, 0.821853, 0.827503, 0.824242, 0.826087, 0.822830, 0.819277, 0.823810, 0.823810, 0.824940, 0.824373, 0.823389, 0.827751, 0.826087, 0.821818, 0.825776, 0.820452, 0.821429, 0.821853, 0.819048, 0.822830, 0.823389, ]
 ```
 
-16x Rf_upm10649016rnnd0_adaptF_rmsprop - 0.828242 (95% [0.826436, 0.830047]):
+16x Rf_upm10649016rnnd0_adaptF_rmsprop (BEST) - 0.828242 (95% [0.826436, 0.830047]):
 
 ```
 10866217.arien.ics.muni.cz.Rf_upm10649016rnnd0_adaptF_rmsprop etc.
@@ -429,6 +443,13 @@ data/para/msr/msr-para-val.tsv Accuracy: raw 0.692000 (y=0 0.000000, y=1 1.00000
 ```
 
 TODO rn80
+
+Final ev.:
+  * R_pm_rnn_i12d12_p1dot
+  * Rf_upm10649016rnnd0_adaptF_rmsprop
+
+| rnn                      | 0.714014  | 0.824742 | 0.713375 | 0.828242 | 0.679783 | 0.805176 | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.dot_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``adapt_ubuntu=False`` ``opt='rmsprop'`` (``upm10649016rnnd0_adaptF_rmsprop``)
+|                          |±0.011274  |±0.005751 |±0.003706 |±0.001805 |±0.002587 |±0.001112 |
 
 
 Ubuntu Dialog RNN on STS
@@ -442,8 +463,6 @@ rnn--23fa2eff7cda310d weights, not a51 weights.
 Interestingly, they seem to be a lot better than the default configurations.
 Should we also rebenchmark the whole STS without dropout?
 
-(TODO - dropout 1/2)
-
 8x R_si_rnn_p1 - 0.684407 (95% [0.663003, 0.705811]):
 
 ```
@@ -451,11 +470,11 @@ Should we also rebenchmark the whole STS without dropout?
 [0.713723, 0.709019, 0.649515, 0.678928, 0.707875, 0.693157, 0.640828, 0.682211, ]
 ```
 
-8x R_si_rnn_i12d12_p1 - 0.777522 (95% [0.771284, 0.783759]):
+16x R_si_rnn_i12d12_p1 - 0.773660 (95% [0.768490, 0.778829]):
 
 ```
 10866213.arien.ics.muni.cz.R_si_rnn_i12d12_p1 etc.
-[0.764883, 0.785849, 0.775949, 0.782981, 0.783536, 0.766112, 0.779866, 0.780997, ]
+[0.764883, 0.785849, 0.775949, 0.782981, 0.783536, 0.766112, 0.779866, 0.780997, 0.772369, 0.770506, 0.771188, 0.753303, 0.785453, 0.761458, 0.782449, 0.761655, ]
 ```
 
 8x R_si_rnnd0_p1 - 0.765223 (95% [0.760652, 0.769794]):
@@ -467,18 +486,18 @@ Should we also rebenchmark the whole STS without dropout?
 
 ### Transfer learning
 
-8x R8_usi10649016rnnd0 (pre-training 0.539569) - 0.784038 (95% [0.768561, 0.799516]):
+12x R8_usi10649016rnnd0 (pre-training 0.539569) - 0.789525 (95% [0.778667, 0.800384]):
 
 ```
 10846084.arien.ics.muni.cz.R8_usi10649016rnnd0 etc.
-[0.803276, 0.761930, 0.777618, 0.797924, 0.749926, 0.783393, 0.802999, 0.795240, ]
+[0.803276, 0.761930, 0.777618, 0.797924, 0.749926, 0.783393, 0.802999, 0.795240, 0.799502, 0.805458, 0.796659, 0.800379, ]
 ```
 
-8x R8_usi10649016rnnd0_adaptF - 0.791922 (95% [0.776863, 0.806981]):
+16x R8_usi10649016rnnd0_adaptF (FIXME second half is with adaptT) - 0.781177 (95% [0.756254, 0.806100]):
 
 ```
 10846083.arien.ics.muni.cz.R8_usi10649016rnnd0_adaptF etc.
-[0.810088, 0.766893, 0.802535, 0.815865, 0.799513, 0.796788, 0.777599, 0.766096, ]
+[0.810088, 0.766893, 0.802535, 0.815865, 0.799513, 0.796788, 0.777599, 0.766096, 0.801285, 0.798133, 0.783807, 0.803827, 0.760610, 0.611728, 0.813540, 0.790530, ]
 ```
 
 Promising but not that dramatic.
@@ -493,3 +512,11 @@ Promising but not that dramatic.
 Interesting, RMSprop seems to work well for anssel but not for STS?!
 
 TODO: Try rn80.
+
+Final comparison:
+
+  * R_si_rnn_i12d12_p1 (wip)
+  * ???
+
+| rnn                      | 0.879834 | 0.773660 | 0.768794 | ``pdim=1`` ``nb_runs=8`` (``si_rnn_i12d12_p1``)
+|                          |±0.012633 |±0.005170 |±0.003780 |
