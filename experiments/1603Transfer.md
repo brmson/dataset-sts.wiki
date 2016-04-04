@@ -247,6 +247,22 @@ Final combination - rmsprop + rn80!
 [0.505906, 0.513924, 0.492741, 0.533375, 0.518594, 0.515935, 0.512592, 0.465411, 0.525206, 0.517539, 0.519326, 0.520393, 0.509710, 0.501880, 0.533287, 0.504509, ]
 ```
 
+8x quick check - fixing rnnf, rnnb R_uay10649016rn80d0_bal_rmsprop_Frnn - 0.453139 (95% [0.428919, 0.477359]):
+
+```
+10873241.arien.ics.muni.cz.R_uay10649016rn80d0_bal_rmsprop_Frnn etc.
+[0.397404, 0.507999, 0.441072, 0.445672, 0.466000, 0.448610, 0.467485, 0.450872, ]
+```
+
+8x fixing emb R_uay10649016rn80d0_bal_rmsprop_Femb - 0.488446 (95% [0.471109, 0.505783]):
+
+```
+10874990.arien.ics.muni.cz.R_uay10649016rn80d0_bal_rmsprop_Femb etc.
+[0.451154, 0.496743, 0.510462, 0.508151, 0.485284, 0.468028, 0.511508, 0.476238, ]
+```
+
+### Final eval - curatedv2
+
 For final evaluation, we will consider:
 
   * R_ay_2rnn_i45d45_p1dot
@@ -262,6 +278,64 @@ publication.
 |                          |±0.045585    |±0.015647 |±0.007871 |±0.011789 |
 | rnn                      | 0.619427    | 0.511896 | 0.310194 | 0.473334 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` (``R_uay10649016rn80d0_bal_rmsprop``)
 |                          |±0.022799    |±0.008472 |±0.004359 |±0.007336 |
+
+### Final eval - large2470
+
+TODO baseline
+
+8x spad=80 baseline R_al_2rn80_p1dot - 0.330066 (95% [0.319459, 0.340673]):
+
+```
+10875832.arien.ics.muni.cz.R_al_2rn80_p1dot etc.
+[0.358279, 0.314384, 0.333608, 0.324758, 0.319437, 0.325398, 0.326847, 0.337815, ]
+```
+
+TODO rnn inst. of rn80?
+
+8x E_ual10649016rn80d0_bal_rmsprop (pre-training MRR 0.358823) - 0.518555 (95% [0.507335, 0.529776]):
+
+```
+10874992.arien.ics.muni.cz.E_ual10649016rn80d0_bal_rmsprop etc.
+[0.517961, 0.514413, 0.510016, 0.543145, 0.529109, 0.500883, 0.503938, 0.528978, ]
+```
+
+Wow, much better than anything trained directly...
+
+| rnn                      | 0.617490    | 0.518555 | 0.359538 | 0.540985 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` ``opt='rmsprop'`` (``E_ual10649016rn80d0_bal_rmsprop``)
+|                          |±0.021733    |±0.011221 |±0.002346 |±0.006991 |
+
+### Final eval - wang
+
+16x baseline R_aw_rnn_p1dot - 0.721649 (95% [0.713574, 0.729723]):
+
+```
+10875824.arien.ics.muni.cz.R_aw_rnn_p1dot etc.
+[0.707072, 0.716432, 0.732280, 0.705007, 0.704594, 0.731748, 0.698169, 0.750606, 0.731919, 0.732654, 0.722460, 0.725043, 0.694525, 0.732902, 0.731994, 0.728971, ]
+```
+
+16x spad=80 baseline R_aw_rn80_p1dot - 0.725796 (95% [0.716423, 0.735169]):
+
+```
+10875822.arien.ics.muni.cz.R_aw_rn80_p1dot etc.
+[0.717863, 0.746007, 0.731490, 0.701957, 0.723101, 0.728483, 0.746683, 0.683786, 0.717452, 0.714565, 0.704367, 0.736625, 0.740824, 0.743188, 0.732873, 0.743471, ]
+```
+
+16x R_uaw10649016rn80d0_bal_rmsprop - 0.872205 (95% [0.867770, 0.876640]):
+
+```
+10873213.arien.ics.muni.cz.R_uaw10649016rn80d0_bal_rmsprop etc.
+[0.856410, 0.884249, 0.869231, 0.879487, 0.879487, 0.885897, 0.861538, 0.861538, 0.871795, 0.870513, 0.864103, 0.869231, 0.869744, 0.876923, 0.880769, 0.874359, ]
+```
+
+| rnn                      | 0.895331    | 0.872205 | 0.731038 | 0.814410 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` ``opt='rmsprop'``
+|                          |±0.006360    |±0.004435 |±0.007483 |±0.008340 |
+
+16x fixing rnnf, rnnb R_uaw10649016rn80d0_bal_rmsprop_Frnn - 0.858575 (95% [0.855310, 0.861839]):
+
+```
+10873243.arien.ics.muni.cz.R_uaw10649016rn80d0_bal_rmsprop_Frnn etc.
+[0.865385, 0.858974, 0.851282, 0.856410, 0.857692, 0.856923, 0.861538, 0.864103, 0.853846, 0.858333, 0.840256, 0.861172, 0.861538, 0.865385, 0.860256, 0.864103, ]
+```
 
 
 Ubuntu Dialog attn1511 on Anssel
@@ -448,9 +522,12 @@ Final ev.:
   * R_pm_rnn_i12d12_p1dot
   * Rf_upm10649016rnnd0_adaptF_rmsprop
 
+| rnn                      | 0.740772  | 0.838468 | 0.708000 | 0.824969 | 0.676594 | 0.803391 | ``dropout=1/2`` ``inp_e_dropout=1/2`` ``pdim=1`` ``ptscorer=B.dot_ptscorer`` (``R_pm_rnn_i12d12_p1dot``)
+|                          |±0.007241  |±0.003786 |±0.001846 |±0.000927 |±0.000873 |±0.000479 |
 | rnn                      | 0.714014  | 0.824742 | 0.713375 | 0.828242 | 0.679783 | 0.805176 | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.dot_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``adapt_ubuntu=False`` ``opt='rmsprop'`` (``upm10649016rnnd0_adaptF_rmsprop``)
 |                          |±0.011274  |±0.005751 |±0.003706 |±0.001805 |±0.002587 |±0.001112 |
 
+We can conclude that a very tiny effect exists.
 
 Ubuntu Dialog RNN on STS
 ------------------------
@@ -486,18 +563,18 @@ Should we also rebenchmark the whole STS without dropout?
 
 ### Transfer learning
 
-12x R8_usi10649016rnnd0 (pre-training 0.539569) - 0.789525 (95% [0.778667, 0.800384]):
+12x (problem - training often gets stuck at nan) R8_usi10649016rnnd0 (pre-training 0.539569) - 0.789525 (95% [0.778667, 0.800384]):
 
 ```
 10846084.arien.ics.muni.cz.R8_usi10649016rnnd0 etc.
 [0.803276, 0.761930, 0.777618, 0.797924, 0.749926, 0.783393, 0.802999, 0.795240, 0.799502, 0.805458, 0.796659, 0.800379, ]
 ```
 
-16x R8_usi10649016rnnd0_adaptF (FIXME second half is with adaptT) - 0.781177 (95% [0.756254, 0.806100]):
+16x R8_usi10649016rnnd0_adaptF - 0.792281 (95% [0.782798, 0.801764]):
 
 ```
 10846083.arien.ics.muni.cz.R8_usi10649016rnnd0_adaptF etc.
-[0.810088, 0.766893, 0.802535, 0.815865, 0.799513, 0.796788, 0.777599, 0.766096, 0.801285, 0.798133, 0.783807, 0.803827, 0.760610, 0.611728, 0.813540, 0.790530, ]
+[0.810088, 0.766893, 0.802535, 0.815865, 0.799513, 0.796788, 0.777599, 0.766096, 0.804764, 0.767805, 0.808219, 0.784989, 0.776701, 0.774213, 0.807502, 0.816926, ]
 ```
 
 Promising but not that dramatic.
@@ -515,8 +592,10 @@ TODO: Try rn80.
 
 Final comparison:
 
-  * R_si_rnn_i12d12_p1 (wip)
-  * ???
+  * R_si_rnn_i12d12_p1
+  * R8_usi10649016rnnd0_adaptF
 
 | rnn                      | 0.879834 | 0.773660 | 0.768794 | ``pdim=1`` ``nb_runs=8`` (``si_rnn_i12d12_p1``)
 |                          |±0.012633 |±0.005170 |±0.003780 |
+| rnn                      | 0.946294 | 0.792281 | 0.799129 | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.dot_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``adapt_ubuntu=False`` (``R8_usi10649016rnnd0_adaptF``)
+|                          |±0.018979 |±0.009483 |±0.009060 |
