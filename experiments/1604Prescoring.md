@@ -11,6 +11,11 @@ these scenarios.
 Therefore, we try to pre-rank using BM25, then score just top N using the
 neural model.  The goal is to beat the BM25 baseline on YodaQA :).
 
+**Verdict:** This was not a successful strategy for improving accuracy, though
+it wasn't very harmful either (which is good for the q-to-q prospects).  We'll
+try to use prescoring as additional feature instead (within the KWWeights
+experiments).
+
 Baselines
 ---------
 
@@ -90,9 +95,85 @@ Roughly equivalent to the baseline.
 curatedv2 retraining
 --------------------
 
-TODO
+16x baseline fay_2rnn - 0.429780 (95% [0.414170, 0.445389]):
+
+```
+10785075.arien.ics.muni.cz.fay_2rnn etc.
+[0.419926, 0.414613, 0.400730, 0.405743, 0.358717, 0.436551, 0.442667, 0.435838, 0.417488, 0.406697, 0.436452, 0.456544, 0.489200, 0.461735, 0.439458, 0.454115, ]
+```
+
+16x ``epoch_fract=1``, N=50 R_ay_2rnn_ef1psTF120a2d2_50 - 0.385641 (95% [0.371890, 0.399392]):
+
+```
+10882101.arien.ics.muni.cz.R_ay_2rnn_ef1psTF120a2d2_50 etc.
+[0.364491, 0.392532, 0.376038, 0.367428, 0.386887, 0.384143, 0.376940, 0.357007, 0.402712, 0.422972, 0.362202, 0.406915, 0.438853, 0.403985, 0.395257, 0.331890, ]
+```
+
+16x R_ay_2rnn_ef1psTF120a2d2_24 - 0.433632 (95% [0.426472, 0.440791]):
+
+```
+10882103.arien.ics.muni.cz.R_ay_2rnn_ef1psTF120a2d2_24 etc.
+[0.421236, 0.440794, 0.441250, 0.426530, 0.446562, 0.445044, 0.418378, 0.425502, 0.452239, 0.462429, 0.424718, 0.429560, 0.419612, 0.441844, 0.413010, 0.429399, ]
+```
+
+Ubuntu trasfer, N=24:
+
+	data/anssel/yodaqa/curatedv2-val.csv MRR: 0.441103
+	data/anssel/yodaqa/curatedv2-val.csv MAP: 0.232000
+
 
 large2470 transfer
 ------------------
 
-FIXME generate BM25 IDF data
+FIXME generate BM25 IDF data for large2470
+
+12x baseline R_ual10649016rn80d0_bal_rmsprop - 0.518442 (95% [0.509043, 0.527841]):
+
+4x ``epoch_fract=1``, N=24, curatedv2 IDF data R_ual10649016rn80d0_bal_rmsprop_ef1psTF120a2d2_24 (in fact rnn, not rn80!) - 0.485816 (95% [0.479489, 0.492142]):
+
+```
+10882249.arien.ics.muni.cz.R_ual10649016rn80d0_bal_rmsprop_ef1psTF120a2d2_24 etc.
+[0.485701, 0.485944, 0.480187, 0.491430, ]
+```
+
+``epoch_fract=1``, N=24, curatedv2 IDF data:
+
+	data/anssel/yodaqa/large2470-val.csv MRR: 0.487289
+	data/anssel/yodaqa/large2470-val.csv MAP: 0.274500
+
+``epoch_fract=1``, N=87, curatedv2 IDF data:
+
+	data/anssel/yodaqa/large2470-val.csv MRR: 0.506118
+	data/anssel/yodaqa/large2470-val.csv MAP: 0.252400
+
+``epoch_fract=1/4``, N=120, curatedv2 IDF data - MRR 0.48.
+
+``epoch_fract=1/4``, N=24, curatedv2 IDF data:
+
+	data/anssel/yodaqa/large2470-val.csv MRR: 0.476674
+	data/anssel/yodaqa/large2470-val.csv MAP: 0.236200
+
+IDF data: weights-anssel-termfreq-10610395e99810e9-bestval.h5
+
+4x R_ual10649016rn80d0_bal_rmsprop_ef1psTF120a2d2_87 - 0.499942 (95% [0.482007, 0.517877]):
+
+```
+10882248.arien.ics.muni.cz.R_ual10649016rn80d0_bal_rmsprop_ef1psTF120a2d2_87 etc.
+[0.500377, 0.517392, 0.486333, 0.495666, ]
+```
+
+4x R_ual10649016rn80d0_bal_rmsprop_psTF1061039_87 - 0.476053 (95% [0.468070, 0.484035]):
+
+```
+10884022.arien.ics.muni.cz.R_ual10649016rn80d0_bal_rmsprop_psTF1061039_87 etc.
+[0.480446, 0.474916, 0.480539, 0.468310, ]
+```
+
+4x R_ual10649016rn80d0_bal_rmsprop_psTF1061039_50 - 0.461186 (95% [0.457568, 0.464805]):
+
+```
+10884024.arien.ics.muni.cz.R_ual10649016rn80d0_bal_rmsprop_psTF1061039_50 etc.
+[0.460701, 0.464667, 0.461077, 0.458301, ]
+```
+
+No improvement with large2470-based IDF data.
