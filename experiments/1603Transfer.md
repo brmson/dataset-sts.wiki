@@ -274,6 +274,8 @@ publication.
 
 | rnn                      | 0.389533    | 0.343247 | 0.207937 | 0.281507 | ``inp_e_dropout=4/5`` ``dropout=4/5`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` (``R_ay_2rnn_i45d45_p1dot``)
 |                          |±0.036806    |±0.012226 |±0.005489 |±0.009162 |
+| rnn                      | 0.409872    | 0.330107 | 0.214150 | 0.286707 | ``inp_e_dropout=4/5`` ``dropout=4/5`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` (``E_ay_2rn80_i45d45_p1dot``)
+|                          |±0.055389    |±0.011069 |±0.006655 |±0.012274 |
 | rnn                      | 0.600532    | 0.493167 | 0.300700 | 0.463808 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` (``R8_uay10649016rnnd0_bal_rmsprop``)
 |                          |±0.045585    |±0.015647 |±0.007871 |±0.011789 |
 | rnn                      | 0.619427    | 0.511896 | 0.310194 | 0.473334 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` (``R_uay10649016rn80d0_bal_rmsprop``)
@@ -281,7 +283,12 @@ publication.
 
 ### Final eval - large2470
 
-TODO baseline
+8x baseline R_al_2rnn_p1dot - 0.334123 (95% [0.323487, 0.344758]):
+
+```
+10880633.arien.ics.muni.cz.R_al_2rnn_p1dot etc.
+[0.327379, 0.346812, 0.348506, 0.353200, 0.320986, 0.316812, 0.331236, 0.328051, ]
+```
 
 8x spad=80 baseline R_al_2rn80_p1dot - 0.330066 (95% [0.319459, 0.340673]):
 
@@ -292,17 +299,17 @@ TODO baseline
 
 TODO rnn inst. of rn80?
 
-8x E_ual10649016rn80d0_bal_rmsprop (pre-training MRR 0.358823) - 0.518555 (95% [0.507335, 0.529776]):
+16x E_ual10649016rn80d0_bal_rmsprop (pre-training MRR 0.358823) - 0.517763 (95% [0.510039, 0.525488]):
 
 ```
-10874992.arien.ics.muni.cz.E_ual10649016rn80d0_bal_rmsprop etc.
-[0.517961, 0.514413, 0.510016, 0.543145, 0.529109, 0.500883, 0.503938, 0.528978, ]
+10882856.arien.ics.muni.cz.E_ual10649016rn80d0_bal_rmsprop etc.
+[0.517961, 0.514413, 0.510016, 0.543145, 0.529109, 0.500883, 0.503938, 0.528978, 0.541020, 0.513588, 0.490448, 0.526633, 0.523861, 0.499127, 0.528698, 0.512395, ]
 ```
 
 Wow, much better than anything trained directly...
 
-| rnn                      | 0.617490    | 0.518555 | 0.359538 | 0.540985 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` ``opt='rmsprop'`` (``E_ual10649016rn80d0_bal_rmsprop``)
-|                          |±0.021733    |±0.011221 |±0.002346 |±0.006991 |
+| rnn                      | 0.623209    | 0.517763 | 0.359331 | 0.539284 | ``vocabt='ubuntu'`` ``inp_e_dropout=0`` ``dropout=0`` ``ptscorer=B.dot_ptscorer`` ``pdim=1`` ``balance_class=True`` ``adapt_ubuntu=True`` ``opt='rmsprop'`` (``E_ual10649016rn80d0_bal_rmsprop``)
+|                          |±0.014351    |±0.007724 |±0.003003 |±0.005755 |
 
 ### Final eval - wang
 
