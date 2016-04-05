@@ -14,9 +14,11 @@ Model hyperparameter tuning:
 Other:
   * [1602 Bayesian Dropout Experiments](1602BayesDropout)
   * [1602 Statistical Stability Experiments](1602Stats)
-  * [1603 Transfer Learning Experiments](1602Transfer)
+  * [1603 Transfer Learning Experiments](1603Transfer)
   * [1603 TermFrequency Experiments](1603TF)
   * [1604 Prescoring](1604Prescoring)
+  * [1604 Lowercase Vocabulary](1604VocabCase)
+  * [1604 Keyword Weights](1604KWWeights)
 
 TODO for experiments:
 
