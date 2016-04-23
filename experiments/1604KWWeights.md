@@ -44,4 +44,64 @@ Baselines (we did these measurements with the vocabcase setting):
 [0.465793, 0.468988, 0.462912, 0.462857, ]
 ```
 
+KWWeights on master
+-------------------
+
+Wrt. the master baseliens:
+
+8x R_ay_2rnn_kw - 0.470143 (95% [0.444607, 0.495678]):
+
+```
+10911926.arien.ics.muni.cz.R_ay_2rnn_kw etc.
+[0.432749, 0.442759, 0.479331, 0.504750, 0.480979, 0.422751, 0.501615, 0.496206, ]
+```
+
+4x R_al_2rnn_kw - 0.423874 (95% [0.406368, 0.441380]):
+
+```
+10911924.arien.ics.muni.cz.R_al_2rnn_kw etc.
+[0.418824, 0.418950, 0.442729, 0.414993, ]
+```
+
+4x R_al_2a51_kw - 0.457016 (95% [0.434550, 0.479482]):
+
+```
+10930683.arien.ics.muni.cz.R_al_2a51_kw etc.
+[0.469147, 0.470216, 0.453156, 0.435544, ]
+```
+
+### Zero-dropout experiment
+
+8x R_ay_2rnnd0_kw - 0.434593 (95% [0.420952, 0.448234]):
+
+```
+10911927.arien.ics.muni.cz.R_ay_2rnnd0_kw etc.
+[0.446196, 0.467435, 0.432201, 0.426130, 0.432023, 0.435823, 0.405995, 0.430943, ]
+```
+
+4x R_al_2rnnd0_kw - 0.446685 (95% [0.438853, 0.454517]):
+
+```
+10911925.arien.ics.muni.cz.R_al_2rnnd0_kw etc.
+[0.439836, 0.452840, 0.444595, 0.449469, ]
+```
+
+Same trend as with Ubuntu - with large dataset, dropout advantage tapers off.
+
+### Zero-dropout-zero-L2reg experiment
+
 TODO transfer learning check
+
+4x R_al_2rnnd0L0_kw - 0.442456 (95% [0.431101, 0.453812]):
+
+```
+10930681.arien.ics.muni.cz.R_al_2rnnd0L0_kw etc.
+[0.440065, 0.441733, 0.453828, 0.434200, ]
+```
+
+4x R_al_2a51d0L0_kw - 0.441782 (95% [0.415093, 0.468470]):
+
+```
+10930684.arien.ics.muni.cz.R_al_2a51d0L0_kw etc.
+[0.467851, 0.422707, 0.432930, 0.443639, ]
+```
