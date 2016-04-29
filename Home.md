@@ -10,7 +10,8 @@ Model hyperparameter tuning:
   * [1602 anssel CNN Hyperparameter Search](1602AnsselCNN)
   * [1603 anssel RNN-CNN Hyperparameter Search](1603AnsselRNNCNN)
   * [1602 anssel attn1511 Hyperparameter Search](1602AnsselAttn1511)
-  * [1602 wqmprop Model Experiments](1604WQM)
+  * [1604 wqmprop Model Experiments](1604WQM)
+  * [1604 Argus HypEv Model Experiments](1604Argus)
 
 Other:
   * [1602 Bayesian Dropout Experiments](1602BayesDropout)
