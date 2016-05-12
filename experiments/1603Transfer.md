@@ -606,3 +606,16 @@ Final comparison:
 |                          |±0.012633 |±0.005170 |±0.003780 |
 | rnn                      | 0.946294 | 0.792281 | 0.799129 | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.dot_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``adapt_ubuntu=False`` (``R8_usi10649016rnnd0_adaptF``)
 |                          |±0.018979 |±0.009483 |±0.009060 |
+
+SNLI Transfer
+-------------
+
+| rnn + BM25               | 0.496494    | 0.456415 | 0.276863 | 0.486928 |
+|                          |±0.015167    |±0.007189 |±0.003576 |±0.008479 |
+
+9x R_SalR0rnn_preBM25P20_rmspropef1bal - 0.438719 (95% [0.427916, 0.449522]):
+
+```
+11242344.arien.ics.muni.cz.R_SalR0rnn_preBM25P20_rmspropef1bal etc.  
+[0.454512, 0.439386, 0.425402, 0.433293, 0.457624, 0.457358, 0.427631, 0.416604, 0.436659, ]
+```
