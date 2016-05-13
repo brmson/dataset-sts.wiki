@@ -80,3 +80,18 @@ No effect.
 ### Other
 
 Other experiments done with BV_EP100 on hypev are documented in 1605EightGrade.
+
+
+STS Experiments
+---------------
+
+The popular sanity check:
+
+Baseline R_ss_2rnncnn val 0.705950 ±0.005099.
+
+16x R_ss_2rnncnnBV_EP100 - 0.703722 (95% [0.699193, 0.708251]):
+
+```
+11297565.arien.ics.muni.cz.R_ss_2rnncnnBV_EP100 etc.
+[0.714254, 0.701655, 0.705811, 0.696601, 0.694212, 0.695169, 0.701795, 0.706860, 0.703687, 0.711265, 0.698890, 0.694599, 0.718736, 0.716835, 0.689257, 0.709924, ]
+```
