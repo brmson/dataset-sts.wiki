@@ -9,8 +9,8 @@ Model Exploration
 |--------------------------|----------|----------|----------|----------|-----------|----------
 | avg                      | 0.626815 | 0.670659 | nan      | 0.621308 | nan       | (defaults)
 |                          |±0.024750 |±0.020524 |±nan      |±0.026126 |±nan       |
-| DAN                      | 0.596849 | 0.652695 | nan      | 0.588608 | nan       | ``inp_e_dropout=0`` ``inp_w_dropout=1/3`` ``deep=2`` ``pact='relu'``
-|                          |±0.000000 |±0.000000 |±nan      |±0.000000 |±nan       |
+| DAN                      | 0.913809 | 0.848303 | 0.787701 | 0.799578 | 0.754505  | ``inp_e_dropout=0`` ``inp_w_dropout=1/3`` ``deep=2`` ``pact='relu'`` ``l2reg=1e-5``
+|                          |±0.020632 |±0.012912 |±0.028049 |±0.019803 |±0.029174  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
 | rnn                      | 0.930491 | 0.859281 | 0.793455 | 0.806962 | 0.763644  | (defaults)
 |                          |±0.044004 |±0.007907 |±0.009231 |±0.020562 |±0.030651  |
@@ -31,6 +31,104 @@ In attn1511, we previously considered sdim=2...
 11289052.arien.ics.muni.cz.R_rg_2a51BV_EP100_s2 etc.
 [0.844311, 0.838323, 0.844311, 0.832335, 0.838323, 0.844311, ]
 ```
+
+The "After" version had masking disabled, after we repaired it:
+
+6x R_rg_2avgBV_EP100_mask - 0.757485 (95% [0.707640, 0.807330]):
+
+```
+11290079.arien.ics.muni.cz.R_rg_2avgBV_EP100_mask etc.
+[0.808383, 0.712575, 0.790419, 0.712575, 0.706587, 0.814371, ]
+```
+
+6x R_rg_2rnnBV_EP100_mask - 0.860279 (95% [0.855595, 0.864963]):
+
+```
+11290081.arien.ics.muni.cz.R_rg_2rnnBV_EP100_mask etc.
+[0.856287, 0.862275, 0.856287, 0.868263, 0.862275, 0.856287, ]
+```
+
+6x R_rg_2cnnBV_EP100_mask - 0.852295 (95% [0.844457, 0.860133]):
+
+```
+11290082.arien.ics.muni.cz.R_rg_2cnnBV_EP100_mask etc.
+[0.856287, 0.862275, 0.838323, 0.850299, 0.850299, 0.856287, ]
+```
+
+6x R_rg_2rnncnnBV_EP100_mask - 0.857285 (95% [0.839728, 0.874842]):
+
+```
+11290083.arien.ics.muni.cz.R_rg_2rnncnnBV_EP100_mask etc.
+[0.850299, 0.832335, 0.856287, 0.868263, 0.886228, 0.850299, ]
+```
+
+6x R_rg_2a51BV_EP100_mask - 0.836327 (95% [0.827690, 0.844964]):
+
+```
+11290084.arien.ics.muni.cz.R_rg_2a51BV_EP100_mask etc.
+[0.832335, 0.844311, 0.838323, 0.844311, 0.838323, 0.820359, ]
+```
+
+So it's important for avg performance, otherwise makes little discernable difference.
+
+6x R_rg_2avgBV_EP100_mask_L1e-4 - 0.807385 (95% [0.794096, 0.820674]):
+
+```
+11290085.arien.ics.muni.cz.R_rg_2avgBV_EP100_mask_L1e-4 etc.
+[0.796407, 0.808383, 0.826347, 0.820359, 0.802395, 0.790419, ]
+```
+
+6x R_rg_2danBV_EP100_mask_L1e-4 - 0.846307 (95% [0.818996, 0.873619]):
+
+```
+11290086.arien.ics.muni.cz.R_rg_2danBV_EP100_mask_L1e-4 etc.
+[0.802395, 0.880240, 0.868263, 0.826347, 0.856287, 0.844311, ]
+```
+
+6x R_rg_2rnnBV_EP100_mask_L1e-4 - 0.849301 (95% [0.842595, 0.856007]):
+
+```
+11290087.arien.ics.muni.cz.R_rg_2rnnBV_EP100_mask_L1e-4 etc.
+[0.844311, 0.850299, 0.850299, 0.844311, 0.844311, 0.862275, ]
+```
+
+6x R_rg_2cnnBV_EP100_mask_L1e-4 - 0.852295 (95% [0.838401, 0.866189]):
+
+```
+11290088.arien.ics.muni.cz.R_rg_2cnnBV_EP100_mask_L1e-4 etc.
+[0.844311, 0.874251, 0.862275, 0.832335, 0.850299, 0.850299, ]
+```
+
+6x R_rg_2rnncnnBV_EP100_mask_L1e-4 - 0.860279 (95% [0.851642, 0.868916]):
+
+```
+11290089.arien.ics.muni.cz.R_rg_2rnncnnBV_EP100_mask_L1e-4 etc.
+[0.856287, 0.850299, 0.856287, 0.874251, 0.856287, 0.868263, ]
+```
+
+6x R_rg_2a51BV_EP100_mask_L1e-4 - 0.852295 (95% [0.832870, 0.871720]):
+
+```
+11290090.arien.ics.muni.cz.R_rg_2a51BV_EP100_mask_L1e-4 etc.
+[0.874251, 0.820359, 0.862275, 0.850299, 0.838323, 0.868263, ]
+```
+
+While there are no individual statistically significant results, it seems like
+moving back to the *default* l2reg of 1e-4 is not harmful at all anywhere (maybe
+RNN is a wee bit questionable) and that'll be better for consistency.
+
+Trying ptscorer=1:
+
+6x R_rg_2a51BV_EP100_mask - 0.836327 (95% [0.827690, 0.844964]):
+
+6x R_rg_2a51BV_EP100_mask_1 - 0.675649 (95% [0.655640, 0.695658]):
+
+```
+11290441.arien.ics.muni.cz.R_rg_2a51BV_EP100_mask_1 etc.
+[0.676647, 0.676647, 0.706587, 0.652695, 0.652695, 0.688623, ]
+```
+
+Oops, nada.
 
 
 Old-vocab Model Exploration
