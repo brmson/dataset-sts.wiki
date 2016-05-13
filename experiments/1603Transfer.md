@@ -5,6 +5,18 @@ We try to train our model on a task with a lot of data, then try to apply it
 to a task with smaller dataset.  The final goal is to train a universal model
 for sentence-based semantic reasoning...
 
+Bigvocab ubuntu Dialog RNN
+--------------------------
+
+Our new base model is ubuntu-rnn-5b6844b9cfacfe6a-01 (best val) of
+job 11288547.arien.ics.muni.cz.R_u_rnn80BV_EP100_d0s2p1dot
+``inp_e_dropout=0 dropout=0 sdim=2 pdim=1 spad=80 ptscorer=B.dot_ptscorer``:
+
+	{"Ddim": "2", "balance_class": "False", "batch_size": "192", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "300", "embicase": "False", "embprune": "100", "epoch_fract": "0.25", "f_add_kw": "False", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "nb_runs": "4", "opt": "adam", "pact": "tanh", "pdim": "1", "prescoring": "None", "prescoring_input": "None", "prescoring_prune": "None", "project": "True", "ptscorer": "<function dot_ptscorer at 0xa0728c0>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2", "spad": "80", "vocabf": "data/anssel/ubuntu/v2-vocab.pickle"}
+	data/anssel/ubuntu/v2-valset.pickle MRR: 0.778320
+	data/anssel/ubuntu/v2-valset.pickle 2-R@1: 0.905521
+	data/anssel/ubuntu/v2-valset.pickle 10-R@1: 0.662321  10-R@2: 0.793661  10-R@5: 0.948773
+
 Ubuntu Dialog RNN on Anssel
 ---------------------------
 
