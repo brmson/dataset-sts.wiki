@@ -12,6 +12,8 @@ Model hyperparameter tuning:
   * [1602 anssel attn1511 Hyperparameter Search](1602AnsselAttn1511)
   * [1604 wqmprop Model Experiments](1604WQM)
   * [1604 Argus HypEv Model Experiments](1604Argus)
+  * [1605 RTE Model Experiments](1605RTE)
+  * [1605 AI2-8grade Experiments](1605EightGrade)
 
 Other:
   * [1602 Bayesian Dropout Experiments](1602BayesDropout)
@@ -21,6 +23,7 @@ Other:
   * [1604 Prescoring](1604Prescoring)
   * [1604 Lowercase Vocabulary](1604VocabCase)
   * [1604 Keyword Weights](1604KWWeights)
+  * [1605 Big Vocabulary Mode](1605BigVocab)
 
 TODO for experiments:
 
