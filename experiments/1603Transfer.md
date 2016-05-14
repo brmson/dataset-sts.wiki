@@ -17,6 +17,14 @@ job 11288547.arien.ics.muni.cz.R_u_rnn80BV_EP100_d0s2p1dot
 	data/anssel/ubuntu/v2-valset.pickle 2-R@1: 0.905521
 	data/anssel/ubuntu/v2-valset.pickle 10-R@1: 0.662321  10-R@2: 0.793661  10-R@5: 0.948773
 
+For hypev (embdim=50), we use ubuntu-rnn-37d0427cb1ad18c4-00 of
+job 11299592.arien.ics.muni.cz.R_u_rnn80BV_EP100E50_d0s2p1dot:
+
+	{"Ddim": "2", "balance_class": "False", "batch_size": "192", "dropout": "0", "dropoutfix_inp": "0", "dropoutfix_rec": "0", "e_add_flags": "True", "embdim": "50", "embicase": "False", "embprune": "100", "epoch_fract": "0.25", "f_add_kw": "False", "fix_layers": "[]", "inp_e_dropout": "0", "inp_w_dropout": "0", "l2reg": "0.0001", "loss": "binary_crossentropy", "mlpsum": "sum", "nb_epoch": "16", "nb_runs": "3", "opt": "adam", "pact": "tanh", "pdim": "1", "prescoring": "None", "prescoring_input": "None", "prescoring_prune": "None", "project": "True", "ptscorer": "<function dot_ptscorer at 0xaa330c8>", "rnn": "<class 'keras.layers.recurrent.GRU'>", "rnnact": "tanh", "rnnbidi": "True", "rnnbidi_mode": "sum", "rnninit": "glorot_uniform", "rnnlevels": "1", "sdim": "2", "spad": "80", "vocabf": "data/anssel/ubuntu/v2-vocab.pickle"}
+	data/anssel/ubuntu/v2-valset.pickle MRR: 0.753427
+	data/anssel/ubuntu/v2-valset.pickle 2-R@1: 0.890031
+	data/anssel/ubuntu/v2-valset.pickle 10-R@1: 0.629806  10-R@2: 0.766155  10-R@5: 0.933640
+
 Ubuntu Dialog RNN on Anssel
 ---------------------------
 
