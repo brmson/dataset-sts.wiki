@@ -14,6 +14,7 @@ Model hyperparameter tuning:
   * [1604 Argus HypEv Model Experiments](1604Argus)
   * [1605 RTE Model Experiments](1605RTE)
   * [1605 AI2-8grade Experiments](1605EightGrade)
+  * [1605 MCTest Experiments](1605MCTest)
 
 Other:
   * [1602 Bayesian Dropout Experiments](1602BayesDropout)

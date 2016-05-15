@@ -6,6 +6,52 @@ considered in 1605BigVocab.
 
 We have three variants: r8c for ck12 memory snippet sources, r8e for
 enwiki memory snippet sources, and r8 which has the two merged together.
+We use r8c as the reference dataset.
+
+Master Table
+------------
+
+  * R_r8c_2avgBV_EP100_mask_L1e-5
+  * R_r8c_2danBV_EP100_mask_L1e-5_W13
+  * R_r8c_2rnnBV_EP100_L1e-4_mask_i13d13
+  * R_r8c_2cnnBV_EP100_L1e-4_mask_i13d13 (8)
+  * R_r8c_2rnncnnBV_EP100_L1e-4_mask_i13d13 (8)
+  * R_r8c_2a51BV_EP100_L1e-4_mask_fasgmn_crelu (8)
+  * R_ur8c11299592rnnBV_EP100_mask_rmsprop_mlp
+
+| Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.505379 | 0.442402 | 0.779080 | 0.400881 | 0.687528  | (defaults)
+|                          |±0.024486 |±0.021844 |±0.018049 |±0.015593 |±0.013768  |
+| DAN                      | 0.555840 | 0.491422 | 0.816840 | 0.390969 | 0.686856  | ``inp_e_dropout=0`` ``inp_w_dropout=1/3`` ``deep=2`` ``pact='relu'``
+|                          |±0.038450 |±0.014991 |±0.013183 |±0.007895 |±0.006521  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| rnn                      | 0.711967 | 0.381176 | 0.730000 | 0.360705 | 0.658262  | ``dropout=1/3`` ``inp_e_dropout=1/3``
+|                          |±0.052589 |±0.015708 |±0.012071 |±0.012326 |±0.008562  |
+| cnn                      | 0.675973 | 0.442402 | 0.780961 | 0.384086 | 0.686716  | ``dropout=1/3`` ``inp_e_dropout=1/3``
+|                          |±0.056218 |±0.012234 |±0.012751 |±0.011142 |±0.009110  |
+| rnncnn                   | 0.582480 | 0.438725 | 0.780527 | 0.375826 | 0.679659  | ``dropout=1/3`` ``inp_e_dropout=1/3``
+|                          |±0.056659 |±0.024469 |±0.023307 |±0.014320 |±0.011600  |
+| attn1511                 | 0.724898 | 0.383578 | 0.724826 | 0.357654 | 0.658294  | ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'``
+|                          |±0.069447 |±0.011663 |±0.011245 |±0.015420 |±0.011558  |
+| Ubu. RNN w/ MLP          | 0.569672 | 0.493873 | 0.827836 | 0.441355 | 0.728019  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'``
+|                          |±0.058833 |±0.012373 |±0.011304 |±0.010668 |±0.007045  |
+
+no-relevance variants
+
+| Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.445953 | 0.427696 | 0.776331 | 0.366189 | 0.660562  | ``rel_mode=None``
+|                          |±0.015408 |±0.020307 |±0.016901 |±0.010194 |±0.008976  |
+| avg                      | 0.421363 | 0.411765 | 0.752170 | 0.364262 | 0.657202  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
+|                          |±0.025634 |±0.025858 |±0.025434 |±0.010684 |±0.008501  |
+| avg                      | 0.508197 | 0.486520 | 0.813802 | 0.406663 | 0.698505  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S2=['bm25']``
+|                          |±0.016470 |±0.007587 |±0.006840 |±0.009561 |±0.007658  |
+| avg                      | 0.465676 | 0.479167 | 0.812211 | 0.414648 | 0.701333  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.008130 |±0.009752 |±0.009105 |±0.007780 |±0.005593  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. RNN w/ MLP          | 0.494109 | 0.463235 | 0.789641 | 0.416300 | 0.712618  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.030447 |±0.008954 |±0.007800 |±0.010789 |±0.006459  |
 
 Baselines
 ---------
@@ -183,11 +229,11 @@ Seems like a good idea!
 
 6x R_r8c_2rnnBV_EP100_L1e-4_mask - 0.326797 (95% [0.311460, 0.342134]):
 
-16x R_r8c_2rnnBV_EP100_L1e-4_mask_i13d13 - 0.379902 (95% [0.363433, 0.396371]):
+25x R_r8c_2rnnBV_EP100_L1e-4_mask_i13d13 - 0.381177 (95% [0.365469, 0.396884]):
 
 ```
 11299310.arien.ics.muni.cz.R_r8c_2rnnBV_EP100_L1e-4_mask_i13d13 etc.
-[0.431373, 0.411765, 0.372549, 0.411765, 0.352941, 0.333333, 0.372549, 0.352941, 0.352941, 0.411765, 0.333333, 0.411765, 0.411765, 0.352941, 0.372549, 0.392157, ]
+[0.431373, 0.411765, 0.372549, 0.411765, 0.352941, 0.333333, 0.372549, 0.352941, 0.352941, 0.411765, 0.333333, 0.411765, 0.411765, 0.352941, 0.372549, 0.392157, 0.411765, 0.431373, 0.313725, 0.294118, 0.431373, 0.392157, 0.431373, 0.372549, 0.372549, ]
 ```
 
 6x R_r8c_2rnnBV_EP100_L1e-4_mask_i12d12 - 0.359477 (95% [0.309542, 0.409412]):
@@ -276,6 +322,24 @@ Balancing nor ranknet worth it.
 
 L2 regularization worthwhile.
 
+8x R_r8c_2cnnBV_EP100_L1e-4_mask_i13d13 - 0.431373 (95% [0.417176, 0.445569]):
+
+```
+11310683.arien.ics.muni.cz.R_r8c_2cnnBV_EP100_L1e-4_mask_s1_i13d13 etc.
+[0.411765, 0.431373, 0.450980, 0.450980, 0.431373, 0.450980, 0.411765, 0.411765, ]
+```
+
+Dropout inconclusive.
+
+8x R_r8c_2cnnBV_EP100_L1e-4_mask_ranknet_balBS8 - 0.294118 (95% [0.268199, 0.320036]):
+
+```
+11311037.arien.ics.muni.cz.R_r8c_2cnnBV_EP100_L1e-4_mask_ranknet_balBS8 etc.
+[0.254902, 0.254902, 0.274510, 0.313725, 0.294118, 0.352941, 0.294118, 0.313725, ]
+```
+
+No contrastive loss suitable.
+
 ### attn1511 checks
 
 6x R_r8_2a51BV_EP100_L1e-4 - 0.361979 (95% [0.324808, 0.399151]):
@@ -323,6 +387,19 @@ cnnact='relu' and focus_act='sigmoid/maxnorm' seems again pretty good.
 [0.450980, 0.411765, 0.352941, 0.411765, 0.372549, 0.392157, 0.411765, 0.411765, ]
 ```
 
+### RNNCNN checks
+
+6x R_r8c_2rnncnnBV_EP100_L1e-4_mask - 0.382353 (95% [0.333731, 0.430975]):
+
+8x R_r8c_2rnncnnBV_EP100_L1e-4_mask_i13d13 - 0.431372 (95% [0.388783, 0.473962]):
+
+```
+11310703.arien.ics.muni.cz.R_r8c_2rnncnnBV_EP100_L1e-4_mask_i13d13 etc.
+[0.470588, 0.372549, 0.352941, 0.450980, 0.509804, 0.470588, 0.431373, 0.392157, ]
+```
+
+Dropout inconclusive.
+
 ### Transfer checks
 
 16x R_ur8c11299592rnnBV_EP100_mask_rmsprop_mlp - 0.493872 (95% [0.481499, 0.506246]):
@@ -337,4 +414,11 @@ cnnact='relu' and focus_act='sigmoid/maxnorm' seems again pretty good.
 ```
 11305162.arien.ics.muni.cz.R_ur8c11299592rnnBV_EP100_mask_rmsprop_dot etc.
 [0.313725, 0.470588, 0.372549, 0.372549, ]
+```
+
+8x R_ur8ca51_11299592rnnBV_EP100_mask_rmsprop_mlp - 0.399510 (95% [0.385462, 0.413558]):
+
+```
+11310532.arien.ics.muni.cz.R_ur8ca51_11299592rnnBV_EP100_mask_rmsprop_mlp etc.
+[0.392157, 0.411765, 0.411765, 0.372549, 0.392157, 0.392157, 0.431373, 0.392157, ]
 ```

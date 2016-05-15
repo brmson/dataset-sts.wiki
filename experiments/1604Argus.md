@@ -1,6 +1,81 @@
 1604 HypEv Argus Experiments
 ============================
 
+Master Table
+------------
+
+  * R_rg_2avgBV_EP100_mask_L1e-5
+  * R_rg_2danBV_EP100_mask_L1e-5_W13
+  * R_rg_2rnnBV_EP100_mask_L1e-4_i13d13 (8)
+  * R_rg_2cnnBV_EP100_mask_L1e-4_i13d13 (8)
+  * R_rg_2rnncnnBV_EP100_mask_L1e-4_i13d13 (8)
+  * R_rg_2a51BV_EP100_mask_L1e-5_fasgmn_crelu
+  * R_urg11299592rnnBV_EP100_mask_rmsprop_mlp
+
+| Model                    | trn QAcc | val QAcc | val QF1  | tst QAcc | tst QF1   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.871582 | 0.816243 | 0.715536 | 0.743671 | 0.671109  | (defaults)
+|                          |±0.008774 |±0.007793 |±0.013344 |±0.019701 |±0.031045  |
+| DAN                      | 0.883804 | 0.821856 | 0.745652 | 0.754351 | 0.691760  | ``inp_e_dropout=0`` ``inp_w_dropout=1/3`` ``deep=2`` ``pact='relu'``
+|                          |±0.012438 |±0.011024 |±0.022104 |±0.025300 |±0.042076  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| rnn                      | 0.906453 | 0.875000 | 0.812159 | 0.822785 | 0.781521  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.012775 |±0.005396 |±0.008444 |±0.008261 |±0.011528  |
+| cnn                      | 0.896200 | 0.856662 | 0.802337 | 0.821598 | 0.793560  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.018262 |±0.005804 |±0.006581 |±0.006662 |±0.006533  |
+| rnncnn                   | 0.884963 | 0.860030 | 0.802535 | 0.816456 | 0.780175  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.009792 |±0.006566 |±0.007993 |±0.009081 |±0.012383  |
+| attn1511                 | 0.935063 | 0.877046 | 0.821878 | 0.816456 | 0.764327  | ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'``
+|                          |±0.021065 |±0.007928 |±0.012047 |±0.007572 |±0.012779  |
+| Ubu. rnn w/MLP           | 0.950765 | 0.912425 | 0.865724 | 0.852057 | 0.804517  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'``
+|                          |±0.016681 |±0.004351 |±0.007591 |±0.008250 |±0.015434  |
+
+Variants with different relevance modelling - no relevance, or BM25 metric in the mix.
+
+| Model                    | trn QAcc | val QAcc | val QF1  | tst QAcc | tst QF1   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.872660 | 0.822754 | 0.737748 | 0.745570 | 0.695175  | ``rel_mode=None``
+|                          |±0.024101 |±0.029963 |±0.050214 |±0.050540 |±0.065933  |
+| avg                      | 0.869323 | 0.821108 | 0.715507 | 0.752769 | 0.678428  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S2=['bm25']``
+|                          |±0.029043 |±0.014130 |±0.033405 |±0.026164 |±0.047926  |
+| avg                      | 0.742412 | 0.742515 | nan      | 0.670886 | nan       | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
+|                          |±0.069382 |±0.043924 |±nan      |±0.042191 |±nan       |
+| avg                      | 0.872828 | 0.816243 | 0.737179 | 0.769778 | 0.716633  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.007759 |±0.007922 |±0.011952 |±0.010984 |±0.017375  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| rnn                      | 0.914736 | 0.868263 | 0.803783 | 0.821994 | 0.786475  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.022191 |±0.007080 |±0.011420 |±0.014596 |±0.016089  |
+| rnn                      | 0.905352 | 0.866018 | 0.797045 | 0.814082 | 0.772631  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S2=['bm25']``
+|                          |±0.009524 |±0.006593 |±0.011930 |±0.007909 |±0.012046  |
+| rnn                      | 0.758689 | 0.762725 | nan      | 0.700158 | nan       | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
+|                          |±0.136521 |±0.092000 |±nan      |±0.093423 |±nan       |
+| rnn                      | 0.901413 | 0.874251 | 0.815608 | 0.828323 | 0.790401  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.012837 |±0.008671 |±0.013353 |±0.014834 |±0.017081  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| cnn                      | 0.889829 | 0.847305 | 0.788506 | 0.817247 | 0.787495  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.029667 |±0.006622 |±0.010412 |±0.015526 |±0.012572  |
+| cnn                      | 0.746293 | 0.755240 | nan      | 0.700158 | nan       | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
+|                          |±0.125400 |±0.085816 |±nan      |±0.093348 |±nan       |
+| rnncnn                   | 0.885774 | 0.854790 | 0.795130 | 0.817247 | 0.786409  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.024995 |±0.007816 |±0.017369 |±0.010726 |±0.009953  |
+| rnncnn                   | 0.778267 | 0.783683 | nan      | 0.738924 | nan       | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
+|                          |±0.118755 |±0.085010 |±nan      |±0.098486 |±nan       |
+| attn1511                 | 0.928290 | 0.866018 | 0.809381 | 0.818829 | 0.773699  | ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'`` ``rel_mode=None``
+|                          |±0.033857 |±0.008278 |±0.017342 |±0.013474 |±0.022847  |
+| attn1511                 | 0.811284 | 0.786677 | nan      | 0.729430 | nan       | ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
+|                          |±0.140512 |±0.087390 |±nan      |±0.091370 |±nan       |
+| attn1511                 | 0.932171 | 0.871257 | 0.820158 | 0.810918 | 0.763896  | ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.017671 |±0.007223 |±0.009922 |±0.012153 |±0.018292  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. rnn w/MLP           | 0.924930 | 0.912425 | 0.863092 | 0.846519 | 0.795959  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.015340 |±0.003484 |±0.005951 |±0.009069 |±0.013594  |
+| Ubu. rnn w/MLP           | 0.799583 | 0.809880 | nan      | 0.740506 | nan       | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
+|                          |±0.131607 |±0.102343 |±nan      |±0.099308 |±nan       |
+
+
+(The QF1-nan'd measurements are troubled by many trainings which failed with
+nan loss early - so there's a lot of untrained-model accuracies in the averages
+for these;  they should be rerun at some point.)
 
 Model Exploration
 -----------------
@@ -117,7 +192,7 @@ While there are no individual statistically significant results, it seems like
 moving back to the *default* l2reg of 1e-4 is not harmful at all anywhere (maybe
 RNN is a wee bit questionable) and that'll be better for consistency.
 
-Trying ptscorer=1:
+### Trying ptscorer=1:
 
 6x R_rg_2a51BV_EP100_mask - 0.836327 (95% [0.827690, 0.844964]):
 
@@ -130,7 +205,7 @@ Trying ptscorer=1:
 
 Oops, nada.
 
-Trying narrower CNN:
+### Trying narrower CNN:
 
 6x R_rg_2cnnBV_EP100_mask_L1e-4 - 0.852295 (95% [0.838401, 0.866189]):
 
@@ -153,7 +228,9 @@ Trying narrower CNN:
 [0.814371, 0.808383, 0.814371, 0.808383, 0.856287, 0.856287, 0.838323, 0.862275, 0.838323, 0.862275, 0.880240, 0.868263, ]
 ```
 
-Trying RNNCNN variations:
+Nah.
+
+### Trying RNNCNN variations:
 
 16x R_rg_2rnncnnBV_EP100_mask_L1e-4 - 0.861152 (95% [0.855601, 0.866704]):
 
@@ -180,7 +257,7 @@ Trying RNNCNN variations:
 
 Nothing convincing.  Siameseness questionably beneficial - we won't invest in a change anymore.
 
-Trying RNN dropout:
+### Trying RNN dropout:
 
 16x R_rg_2rnnBV_EP100_mask_L1e-4 - 0.846557 (95% [0.839706, 0.853407]):
 
@@ -193,7 +270,29 @@ Trying RNN dropout:
 
 Awesome.
 
-attn1511 improvements:
+### What about CNN, RNN-CNN dropout?
+
+6x R_rg_2cnnBV_EP100_mask_L1e-4 - 0.852295 (95% [0.838401, 0.866189]):
+
+8x R_rg_2cnnBV_EP100_mask_L1e-4_i13d13 - 0.861527 (95% [0.857619, 0.865434]):
+
+```
+11309618.arien.ics.muni.cz.R_rg_2cnnBV_EP100_mask_L1e-4_i13d13 etc.
+[0.856287, 0.856287, 0.868263, 0.862275, 0.868263, 0.856287, 0.862275, 0.862275, ]
+```
+
+16x R_rg_2rnncnnBV_EP100_mask_L1e-4 - 0.861152 (95% [0.855601, 0.866704]):
+
+8x R_rg_2rnncnnBV_EP100_mask_L1e-4_i13d13 - 0.860030 (95% [0.849137, 0.870922]):
+
+```
+11309632.arien.ics.muni.cz.R_rg_2rnncnnBV_EP100_mask_L1e-4_i13d13 etc.
+[0.838323, 0.880240, 0.868263, 0.862275, 0.850299, 0.856287, 0.874251, 0.850299, ]
+```
+
+Inconclusive.
+
+### attn1511 improvements:
 
 16x R_rg_2a51BV_EP100_mask_L1e-4 - 0.851796 (95% [0.844186, 0.859406]):
 
@@ -234,6 +333,45 @@ cnnact='relu' (maybe) and focus_act='sigmoid/maxnorm' are important; clen=4 not 
 [0.880240, 0.892216, 0.898204, 0.868263, 0.844311, 0.880240, 0.886228, 0.850299, 0.886228, 0.874251, 0.892216, 0.874251, 0.880240, 0.880240, 0.868263, ]
 ```
 
+### Transfer
+
+16x R_urg11299592rnnBV_EP100_mask_rmsprop_mlp - 0.912426 (95% [0.908075, 0.916776]):
+
+```
+11305159.arien.ics.muni.cz.R_urg11299592rnnBV_EP100_mask_rmsprop_mlp etc.
+[0.904192, 0.904192, 0.916168, 0.910180, 0.922156, 0.910180, 0.904192, 0.928144, 0.910180, 0.910180, 0.916168, 0.904192, 0.922156, 0.898204, 0.916168, 0.922156, ]
+```
+
+16x R_urg11299592rnnBV_EP100_mask_rmsprop_dot - 0.904940 (95% [0.896067, 0.913814]):
+
+```
+11305160.arien.ics.muni.cz.R_urg11299592rnnBV_EP100_mask_rmsprop_dot etc.
+[0.904192, 0.916168, 0.880240, 0.910180, 0.904192, 0.880240, 0.910180, 0.874251, 0.898204, 0.928144, 0.898204, 0.928144, 0.928144, 0.898204, 0.922156, 0.898204, ]
+```
+
+MLP wins.
+
+Try attn1511 model based on rnn pretraining...
+
+8x R_urga51_11299592rnnBV_EP100_mask_rmsprop_mlp - 0.903443 (95% [0.898803, 0.908084]):
+
+```
+11310546.arien.ics.muni.cz.R_urga51_11299592rnnBV_EP100_mask_rmsprop_mlp etc.
+[0.910180, 0.898204, 0.904192, 0.892216, 0.910180, 0.904192, 0.904192, 0.904192, ]
+```
+
+Nah.
+
+### Disabling Relevancy
+
+3x R_rg_2a51BV_EP100_mask_L1e-4_fasgmmn_crelu - 0.884232 (95% [0.853665, 0.914798]):
+
+3x R_rg_2a51BV_EP100_mask_L1e-4_fasgmmn_crelu_RF - 0.872255 (95% [0.817488, 0.927023]):
+
+```
+x.R_rg_2a51BV_EP100_mask_L1e-4_fasgmmn_crelu_RF etc.
+[0.874251, 0.844311, 0.898204, ]
+```
 
 Old-vocab Model Exploration
 ---------------------------
