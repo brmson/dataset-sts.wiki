@@ -50,8 +50,20 @@ no-relevance variants
 | avg                      | 0.465676 | 0.479167 | 0.812211 | 0.414648 | 0.701333  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
 |                          |±0.008130 |±0.009752 |±0.009105 |±0.007780 |±0.005593  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
+| rnn                      | 0.694160 | 0.355392 | 0.712963 | 0.348568 | 0.648690  | ``dropout=1/3`` ``inp_e_dropout=1/3`` ``rel_mode=None``
+|                          |±0.106601 |±0.027719 |±0.022360 |±0.014551 |±0.010562  |
+| cnn                      | 0.704918 | 0.419118 | 0.761285 | 0.384912 | 0.682740  | ``dropout=1/3`` ``inp_e_dropout=1/3`` ``rel_mode=None``
+|                          |±0.090636 |±0.024503 |±0.022660 |±0.019742 |±0.014265  |
+| rnncnn                   | 0.549693 | 0.446078 | 0.785012 | 0.372247 | 0.675291  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.050194 |±0.022817 |±0.016462 |±0.023073 |±0.015974  |
+| attn1511                 | 0.783299 | 0.352941 | 0.699653 | 0.351322 | 0.650370  | ``rel_mode=None`` ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'``
+|                          |±0.060942 |±0.032785 |±0.032089 |±0.010044 |±0.005568  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
 | Ubu. RNN w/ MLP          | 0.494109 | 0.463235 | 0.789641 | 0.416300 | 0.712618  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``rel_mode=None``
 |                          |±0.030447 |±0.008954 |±0.007800 |±0.010789 |±0.006459  |
+| Ubu. RNN w/ MLP          | 0.609631 | 0.433824 | 0.767361 | 0.417952 | 0.711358  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.103653 |±0.017266 |±0.020435 |±0.009468 |±0.006757  |
+
 
 Baselines
 ---------

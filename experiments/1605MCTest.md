@@ -12,6 +12,47 @@ Master Table
   * R_rm_2a51BV_EP100_L1e-5_mask_fasgmn_crelu (16)
   * R_urm_11299592rnnBV_EP100_mask_rmsprop_mlp
 
+
+### 160 all
+
+| Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.538682 | 0.556250 | 0.725270 | 0.441667 | 0.631207  | (defaults)
+|                          |±0.008975 |±0.017447 |±0.014103 |±0.026082 |±0.015484  |
+| DAN                      | 0.539865 | 0.577083 | 0.733926 | 0.431250 | 0.628754  | ``inp_e_dropout=0`` ``inp_w_dropout=1/3`` ``deep=2`` ``pact='relu'``
+|                          |±0.013322 |±0.017447 |±0.011106 |±0.019828 |±0.011834  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| RNN                      | 0.661318 | 0.539583 | 0.703592 | 0.448958 | 0.642307  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.059373 |±0.038823 |±0.025246 |±0.041829 |±0.026530  |
+| CNN                      | 0.680236 | 0.516667 | 0.688697 | 0.486458 | 0.668086  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.050080 |±0.028084 |±0.016875 |±0.027592 |±0.017506  |
+| RNN-CNN                  | 0.561486 | 0.566667 | 0.709112 | 0.420833 | 0.627431  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.071334 |±0.069668 |±0.048687 |±0.033230 |±0.020525  |
+| attn1511                 | 0.749493 | 0.495833 | 0.660849 | 0.436458 | 0.630456  | ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'``
+|                          |±0.101737 |±0.042534 |±0.030087 |±0.031276 |±0.020373  |
+| Ubu. RNN w/ MLP          | 0.746126 | 0.555556 | 0.702326 | 0.541111 | 0.701564  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'``
+|                          |±0.083561 |±0.031375 |±0.023246 |±0.033170 |±0.019741  |
+
+no-relevance variants
+
+| Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.458514 | 0.505000 | 0.669642 | 0.368333 | 0.569120  | ``rel_mode=None``
+|                          |±0.014709 |±0.037660 |±0.025168 |±0.018931 |±0.011701  |
+| avg                      | 0.478378 | 0.458333 | 0.654539 | 0.418750 | 0.599612  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.011795 |±0.033412 |±0.030432 |±0.016246 |±0.009666  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| cnn                      | 0.486824 | 0.333333 | 0.532292 | 0.302083 | 0.524798  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.141443 |±0.041801 |±0.035924 |±0.055925 |±0.042405  |
+| cnn                      | 0.476014 | 0.387500 | 0.594579 | 0.381250 | 0.585808  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.031358 |±0.023881 |±0.030520 |±0.038436 |±0.023545  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. RNN w/ MLP          | 0.551689 | 0.483333 | 0.652917 | 0.391667 | 0.591314  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.087681 |±0.050239 |±0.032152 |±0.063852 |±0.049654  |
+| Ubu. RNN w/ MLP          | 0.578716 | 0.437500 | 0.623097 | 0.391667 | 0.603817  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.078349 |±0.064514 |±0.041539 |±0.057450 |±0.032571  |
+
+
 ### 160 one
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
@@ -47,6 +88,8 @@ no-relevance variants
 |--------------------------|----------|----------|----------|----------|-----------|----------
 | cnn                      | 0.341036 | 0.340517 | 0.540594 | 0.258621 | 0.492174  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
 |                          |±0.071499 |±0.072699 |±0.058777 |±0.065660 |±0.046521  |
+| cnn                      | 0.445028 | 0.439655 | 0.635165 | 0.428879 | 0.620451  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.013424 |±0.049409 |±0.049101 |±0.053661 |±0.038254  |
 
 ### 160 multiple
 
@@ -83,6 +126,48 @@ no-relevance variants
 |--------------------------|----------|----------|----------|----------|-----------|----------
 | cnn                      | 0.350410 | 0.295833 | 0.508122 | 0.395833 | 0.586610  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
 |                          |±0.064220 |±0.116108 |±0.083493 |±0.060234 |±0.045301  |
+| cnn                      | 0.435792 | 0.320833 | 0.559598 | 0.379167 | 0.590047  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.010468 |±0.033952 |±0.031779 |±0.022842 |±0.015296  |
+
+### 500 all
+
+| Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.538682 | 0.615000 | 0.746367 | 0.479583 | 0.648028  | (defaults)
+|                          |±0.008975 |±0.011613 |±0.007544 |±0.011055 |±0.009037  |
+| DAN                      | 0.539865 | 0.611250 | 0.743720 | 0.506667 | 0.663340  | ``inp_e_dropout=0`` ``inp_w_dropout=1/3`` ``deep=2`` ``pact='relu'``
+|                          |±0.013322 |±0.017254 |±0.009118 |±0.010433 |±0.007002  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| rnn                      | 0.661318 | 0.560000 | 0.705183 | 0.423750 | 0.611408  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.059373 |±0.031071 |±0.018376 |±0.017082 |±0.012591  |
+| cnn                      | 0.680236 | 0.621250 | 0.744231 | 0.440417 | 0.629649  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.050080 |±0.022754 |±0.014911 |±0.014236 |±0.009385  |
+| rnncnn                   | 0.561486 | 0.597500 | 0.720107 | 0.452500 | 0.632276  | ``inp_e_dropout=1/3`` ``dropout=1/3``
+|                          |±0.071334 |±0.041328 |±0.027179 |±0.017277 |±0.011170  |
+| attn1511                 | 0.749493 | 0.530000 | 0.686514 | 0.454167 | 0.637660  | ``focus_act='sigmoid/maxnorm'`` ``cnnact='relu'``
+|                          |±0.101737 |±0.033490 |±0.024530 |±0.027742 |±0.019986  |
+| Ubu. RNN w/ MLP          | 0.746126 | 0.576000 | 0.716735 | 0.510667 | 0.682011  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'``
+|                          |±0.083561 |±0.020302 |±0.014904 |±0.021729 |±0.014174  |
+
+no-relevance variants
+
+| Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| avg                      | 0.458514 | 0.469000 | 0.628272 | 0.334333 | 0.541962  | ``rel_mode=None``
+|                          |±0.014709 |±0.014341 |±0.009086 |±0.012413 |±0.010739  |
+| avg                      | 0.478378 | 0.442500 | 0.617997 | 0.409167 | 0.602287  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.011795 |±0.025683 |±0.018609 |±0.026133 |±0.021177  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| cnn                      | 0.486824 | 0.365000 | 0.555396 | 0.264167 | 0.490274  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.141443 |±0.067790 |±0.050425 |±0.029746 |±0.025851  |
+| cnn                      | 0.476014 | 0.417500 | 0.596814 | 0.413333 | 0.607659  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.031358 |±0.024284 |±0.021690 |±0.017179 |±0.011289  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. RNN w/ MLP          | 0.551689 | 0.417500 | 0.596261 | 0.436667 | 0.630992  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.087681 |±0.019495 |±0.017559 |±0.041051 |±0.029327  |
+| Ubu. RNN w/ MLP          | 0.578716 | 0.427500 | 0.608326 | 0.418333 | 0.612858  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.078349 |±0.038254 |±0.024170 |±0.025042 |±0.016199  |
+
 
 ### 500 one
 
@@ -119,6 +204,8 @@ no-relevance variants
 |--------------------------|----------|----------|----------|----------|-----------|----------
 | cnn                      | 0.341036 | 0.313776 | 0.565923 | 0.220238 | 0.468830  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
 |                          |±0.071499 |±0.048210 |±0.040105 |±0.051022 |±0.044523  |
+| cnn                      | 0.445028 | 0.377551 | 0.621069 | 0.369898 | 0.581584  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.013424 |±0.051891 |±0.038740 |±0.023950 |±0.019171  |
 
 ### 500 multiple
 
@@ -155,6 +242,8 @@ no-relevance variants
 |--------------------------|----------|----------|----------|----------|-----------|----------
 | cnn                      | 0.350410 | 0.345000 | 0.546280 | 0.280405 | 0.499131  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
 |                          |±0.064220 |±0.052709 |±0.036524 |±0.039743 |±0.029830  |
+| cnn                      | 0.435792 | 0.365000 | 0.553920 | 0.383446 | 0.590936  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.010468 |±0.049987 |±0.033852 |±0.016650 |±0.012290  |
 
 Baselines
 ---------

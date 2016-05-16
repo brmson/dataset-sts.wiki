@@ -69,6 +69,8 @@ Variants with different relevance modelling - no relevance, or BM25 metric in th
 |--------------------------|----------|----------|----------|----------|-----------|----------
 | Ubu. rnn w/MLP           | 0.924930 | 0.912425 | 0.863092 | 0.846519 | 0.795959  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``rel_mode=None``
 |                          |±0.015340 |±0.003484 |±0.005951 |±0.009069 |±0.013594  |
+| Ubu. rnn w/MLP           | 0.926437 | 0.906437 | 0.855672 | 0.830696 | 0.776912  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.016855 |±0.005562 |±0.009583 |±0.018089 |±0.030604  |
 | Ubu. rnn w/MLP           | 0.799583 | 0.809880 | nan      | 0.740506 | nan       | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add':[]}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
 |                          |±0.131607 |±0.102343 |±nan      |±0.099308 |±nan       |
 
