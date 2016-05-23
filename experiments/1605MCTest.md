@@ -13,6 +13,11 @@ Master Table
   * R_urm_11299592rnnBV_EP100_mask_rmsprop_mlp
 
 
+Note that some of the no-relevance measurements below are out of date (wrongly
+evaluated) and that we need to retrain everything with fixed dataset loading
+routines anyway.  In other words, all the results here are *a little* out of date,
+while some no-relevance ones are *very* out of date.
+
 ### 160 all
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
