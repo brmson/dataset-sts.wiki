@@ -252,6 +252,13 @@ no-relevance variants
 |                          |±0.029574 |±0.037292 |±0.020297 |±0.010663 |±0.006841  |
 
 
+Warning
+-------
+
+The evaluation below was with broken data load routines and the absolute numbers
+are severely outdated (though relative comparisons still hopefully are).
+
+
 Baselines
 ---------
 
