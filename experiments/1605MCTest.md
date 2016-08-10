@@ -13,11 +13,6 @@ Master Table
   * R_urm_11299592rnnBV_EP100_mask_rmsprop_mlp
 
 
-Note that some of the no-relevance measurements below are out of date (wrongly
-evaluated) and that we need to retrain everything with fixed dataset loading
-routines anyway.  In other words, all the results here are *a little* out of date,
-while some no-relevance ones are *very* out of date.
-
 ### 160 all
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
@@ -42,20 +37,20 @@ no-relevance variants
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| avg                      | 0.458514 | 0.505000 | 0.669642 | 0.368333 | 0.569120  | ``rel_mode=None``
-|                          |±0.014709 |±0.037660 |±0.025168 |±0.018931 |±0.011701  |
+| avg                      | 0.485743 | 0.517083 | 0.698958 | 0.435208 | 0.652899  | ``rel_mode=None``
+|                          |±0.018741 |±0.027811 |±0.017296 |±0.017106 |±0.011999  |
 | avg                      | 0.549747 | 0.560417 | 0.738628 | 0.561979 | 0.734896  | ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
 |                          |±0.012311 |±0.015481 |±0.007239 |±0.027891 |±0.019026  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| cnn                      | 0.486824 | 0.333333 | 0.532292 | 0.302083 | 0.524798  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
-|                          |±0.141443 |±0.041801 |±0.035924 |±0.055925 |±0.042405  |
-| cnn                      | 0.476014 | 0.387500 | 0.594579 | 0.381250 | 0.585808  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
-|                          |±0.031358 |±0.023881 |±0.030520 |±0.038436 |±0.023545  |
+| cnn                      | 0.465963 | 0.385417 | 0.616927 | 0.354687 | 0.600174  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.104367 |±0.056357 |±0.038451 |±0.069110 |±0.047296  |
+| cnn                      | 0.550760 | 0.504167 | 0.705556 | 0.568229 | 0.744965  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.010368 |±0.026982 |±0.016194 |±0.027091 |±0.020080  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| Ubu. RNN w/ MLP          | 0.551689 | 0.483333 | 0.652917 | 0.391667 | 0.591314  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
-|                          |±0.087681 |±0.050239 |±0.032152 |±0.063852 |±0.049654  |
-| Ubu. RNN w/ MLP          | 0.578716 | 0.437500 | 0.623097 | 0.391667 | 0.603817  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
-|                          |±0.078349 |±0.064514 |±0.041539 |±0.057450 |±0.032571  |
+| Ubu. RNN w/ MLP          | 0.595861 | 0.519792 | 0.709722 | 0.547917 | 0.724175  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.033640 |±0.036690 |±0.023545 |±0.057450 |±0.035159  |
+| Ubu. RNN w/ MLP          | 0.607939 | 0.511458 | 0.709288 | 0.541146 | 0.721832  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.029949 |±0.034823 |±0.020107 |±0.029683 |±0.017930  |
 
 
 ### 160 one
@@ -82,19 +77,20 @@ no-relevance variants
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| avg                      | 0.378011 | 0.437931 | 0.608888 | 0.368966 | 0.589642  | ``mcqtypes=['one']`` ``rel_mode=None``
-|                          |±0.024726 |±0.037537 |±0.023100 |±0.030343 |±0.018065  |
-| avg                      | 0.412640 | 0.459052 | 0.627830 | 0.390086 | 0.589658  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.072462 |±0.081586 |±0.060286 |±0.091520 |±0.068998  |
-| avg                      | 0.474090 | 0.517241 | 0.670833 | 0.484914 | 0.658578  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S2=['bm25']``
-|                          |±0.119700 |±0.177710 |±0.132890 |±0.147954 |±0.113760  |
-| avg                      | 0.428221 | 0.547414 | 0.705024 | 0.422414 | 0.620692  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
-|                          |±0.016823 |±0.039310 |±0.022457 |±0.035307 |±0.023751  |
+| avg                      | 0.476215 | 0.559434 | 0.734513 | 0.422768 | 0.652790  | ``mcqtypes=['one']`` ``rel_mode=None``
+|                          |±0.023280 |±0.032598 |±0.021436 |±0.022397 |±0.014106  |
+| avg                      | 0.549337 | 0.625000 | 0.788129 | 0.563616 | 0.740885  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.012957 |±0.016614 |±0.008663 |±0.030191 |±0.018246  |  
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| cnn                      | 0.341036 | 0.340517 | 0.540594 | 0.258621 | 0.492174  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.071499 |±0.072699 |±0.058777 |±0.065660 |±0.046521  |
-| cnn                      | 0.445028 | 0.439655 | 0.635165 | 0.428879 | 0.620451  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
-|                          |±0.013424 |±0.049409 |±0.049101 |±0.053661 |±0.038254  |
+| cnn                      | 0.467968 | 0.403302 | 0.634237 | 0.312500 | 0.575149  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.097296 |±0.049215 |±0.032097 |±0.080221 |±0.051932  |
+| cnn                      | 0.563328 | 0.570755 | 0.753734 | 0.561384 | 0.741071  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.018148 |±0.048458 |±0.029714 |±0.043754 |±0.030048  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. RNN w/ MLP          | 0.629971 | 0.554245 | 0.736832 | 0.600446 | 0.759952  | ``mcqtypes=['one']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.036849 |±0.032459 |±0.022015 |±0.058150 |±0.034819  |
+| Ubu. RNN w/ MLP          | 0.634573 | 0.537736 | 0.731329 | 0.590402 | 0.755487  | ``mcqtypes=['one']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.032776 |±0.056324 |±0.031742 |±0.037774 |±0.021738  |
 
 ### 160 multiple
 
@@ -121,19 +117,21 @@ no-relevance variants
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| avg                      | 0.405567 | 0.400000 | 0.581462 | 0.400000 | 0.582550  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.035409 |±0.086334 |±0.061709 |±0.021754 |±0.019396  |
-| avg                      | 0.399249 | 0.404167 | 0.610759 | 0.356250 | 0.562532  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S2=['bm25']``
-|                          |±0.044402 |±0.084109 |±0.067733 |±0.015481 |±0.011106  |
-| avg                      | 0.434768 | 0.337500 | 0.578676 | 0.395833 | 0.604846  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
-|                          |±0.014055 |±0.045016 |±0.028711 |±0.027649 |±0.014179  |
-| avg                      | 0.370355 | 0.411667 | 0.599526 | 0.389167 | 0.582390  | ``mcqtypes=['multiple']`` ``rel_mode=None``
-|                          |±0.012886 |±0.037335 |±0.026088 |±0.012401 |±0.008294  |
+| avg                      | 0.493820 | 0.483582 | 0.670833 | 0.446094 | 0.652995  | ``mcqtypes=['multiple']`` ``rel_mode=None``
+|                          |±0.015751 |±0.025030 |±0.014417 |±0.016142 |±0.012134  |
+| avg                      | 0.550094 | 0.509328 | 0.699471 | 0.560547 | 0.729655  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.013905 |±0.028205 |±0.014314 |±0.029164 |±0.022051  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| cnn                      | 0.350410 | 0.295833 | 0.508122 | 0.395833 | 0.586610  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.064220 |±0.116108 |±0.083493 |±0.060234 |±0.045301  |
-| cnn                      | 0.435792 | 0.320833 | 0.559598 | 0.379167 | 0.590047  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
-|                          |±0.010468 |±0.033952 |±0.031779 |±0.022842 |±0.015296  |
+| cnn                      | 0.464263 | 0.371269 | 0.603234 | 0.391602 | 0.622070  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.112748 |±0.067033 |±0.045232 |±0.069617 |±0.050883  |
+| cnn                      | 0.540106 | 0.451493 | 0.667444 | 0.574219 | 0.748372  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.009202 |±0.026285 |±0.014266 |±0.024656 |±0.017188  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. RNN w/ MLP          | 0.566948 | 0.492537 | 0.688277 | 0.501953 | 0.692871  | ``mcqtypes=['multiple']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.034849 |±0.051825 |±0.029364 |±0.060283 |±0.037658  |
+| Ubu. RNN w/ MLP          | 0.585362 | 0.490672 | 0.691853 | 0.498047 | 0.692383  | ``mcqtypes=['multiple']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.029574 |±0.027506 |±0.015395 |±0.028045 |±0.017263  |
+
 
 ### 500 all
 
@@ -169,10 +167,10 @@ no-relevance variants
 | cnn                      | 0.550760 | 0.510625 | 0.699531 | 0.508958 | 0.700868  | ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
 |                          |±0.010368 |±0.015977 |±0.010053 |±0.026774 |±0.019235  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| rnn                      | 0.595861 | 0.491875 | 0.674219 | 0.506601 | 0.703681  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
-|                          |±0.033640 |±0.026679 |±0.017617 |±0.013612 |±0.020828  |
-| rnn                      | 0.607939 | 0.491875 | 0.676042 | 0.508958 | 0.698889  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
-|                          |±0.029949 |±0.027246 |±0.015917 |±0.012409 |±0.009226  |
+| Ubu. RNN w/ MLP          | 0.595861 | 0.491875 | 0.674219 | 0.516875 | 0.703681  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.033640 |±0.026679 |±0.017617 |±0.031509 |±0.020828  |
+| Ubu. RNN w/ MLP          | 0.607939 | 0.491875 | 0.676042 | 0.508958 | 0.698889  | ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.029949 |±0.027246 |±0.015917 |±0.015310 |±0.009226  |
 
 
 ### 500 one
@@ -199,19 +197,20 @@ no-relevance variants
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| avg                      | 0.412640 | 0.399235 | 0.630530 | 0.354592 | 0.576958  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.072462 |±0.067582 |±0.051911 |±0.059147 |±0.047605  |
-| avg                      | 0.474090 | 0.456633 | 0.676478 | 0.408163 | 0.615624  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S2=['bm25']``
-|                          |±0.119700 |±0.081351 |±0.059573 |±0.110791 |±0.086296  |
-| avg                      | 0.428221 | 0.397959 | 0.632828 | 0.371599 | 0.582809  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
-|                          |±0.016823 |±0.020896 |±0.018232 |±0.014482 |±0.010257  |
-| avg                      | 0.378011 | 0.377551 | 0.613206 | 0.283333 | 0.528080  | ``mcqtypes=['one']`` ``rel_mode=None``
-|                          |±0.024726 |±0.017996 |±0.012637 |±0.010620 |±0.008714  |
+| avg                      | 0.476215 | 0.487791 | 0.684351 | 0.434559 | 0.649877  | ``mcqtypes=['one']`` ``rel_mode=None``
+|                          |±0.023280 |±0.015629 |±0.010567 |±0.020523 |±0.014827  |
+| avg                      | 0.549337 | 0.524709 | 0.714026 | 0.505055 | 0.699257  | ``mcqtypes=['one']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.012957 |±0.018469 |±0.010065 |±0.003745 |±0.002568  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| cnn                      | 0.341036 | 0.313776 | 0.565923 | 0.220238 | 0.468830  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.071499 |±0.048210 |±0.040105 |±0.051022 |±0.044523  |
-| cnn                      | 0.445028 | 0.377551 | 0.621069 | 0.369898 | 0.581584  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
-|                          |±0.013424 |±0.051891 |±0.038740 |±0.023950 |±0.019171  |
+| cnn                      | 0.467968 | 0.375000 | 0.611192 | 0.364430 | 0.602711  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.097296 |±0.055579 |±0.038218 |±0.023480 |±0.019553  |
+| cnn                      | 0.563328 | 0.491279 | 0.692224 | 0.497243 | 0.695159  | ``mcqtypes=['one']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. RNN w/ MLP          | 0.629971 | 0.488372 | 0.687258 | 0.551930 | 0.728248  | ``mcqtypes=['one']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.036849 |±0.028756 |±0.019306 |±0.042435 |±0.027678  |
+| Ubu. RNN w/ MLP          | 0.634573 | 0.482558 | 0.681807 | 0.539982 | 0.722312  | ``mcqtypes=['one']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.032776 |±0.023311 |±0.014309 |±0.032325 |±0.018144  |
+
 
 ### 500 multiple
 
@@ -237,19 +236,21 @@ no-relevance variants
 
 | Model                    | trn Acc  | val Acc  | val MRR  | tst Acc  | tst MRR   | settings
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| avg                      | 0.405567 | 0.330000 | 0.534753 | 0.355574 | 0.556905  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.035409 |±0.053552 |±0.040338 |±0.032897 |±0.027185  |
-| avg                      | 0.399249 | 0.387500 | 0.574239 | 0.398649 | 0.585446  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S2=['bm25']``
-|                          |±0.044402 |±0.079724 |±0.053323 |±0.060379 |±0.044064  |
-| avg                      | 0.434768 | 0.332500 | 0.545009 | 0.391047 | 0.593727  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
-|                          |±0.014055 |±0.027649 |±0.016885 |±0.025173 |±0.017380  |
-| avg                      | 0.370355 | 0.337000 | 0.533360 | 0.313176 | 0.524543  | ``mcqtypes=['multiple']`` ``rel_mode=None``
-|                          |±0.012886 |±0.017580 |±0.011121 |±0.012136 |±0.008670  |
+| avg                      | 0.550094 | 0.514254 | 0.697368 | 0.507241 | 0.698838  | ``mcqtypes=['multiple']`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``f_add_S1=['bm25']`` ``rel_mode=None``
+|                          |±0.013905 |±0.011559 |±0.006596 |±0.023703 |±0.015608  |
+| avg                      | 0.493820 | 0.458333 | 0.656835 | 0.413415 | 0.638034  | ``mcqtypes=['multiple']`` ``rel_mode=None``
+|                          |±0.015751 |±0.021049 |±0.012974 |±0.013104 |±0.008891  |
 |--------------------------|----------|----------|----------|----------|-----------|----------
-| cnn                      | 0.350410 | 0.345000 | 0.546280 | 0.280405 | 0.499131  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode='bm25'``
-|                          |±0.064220 |±0.052709 |±0.036524 |±0.039743 |±0.029830  |
-| cnn                      | 0.435792 | 0.365000 | 0.553920 | 0.383446 | 0.590936  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
-|                          |±0.010468 |±0.049987 |±0.033852 |±0.016650 |±0.012290  |
+| cnn                      | 0.464263 | 0.384868 | 0.610015 | 0.380335 | 0.612710  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``rel_mode=None``
+|                          |±0.112748 |±0.056263 |±0.037811 |±0.054425 |±0.036644  |
+| cnn                      | 0.540106 | 0.525219 | 0.705044 | 0.518674 | 0.705602  | ``mcqtypes=['multiple']`` ``inp_e_dropout=1/3`` ``dropout=1/3`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.009202 |±0.024167 |±0.011976 |±0.030143 |±0.021190  |
+|--------------------------|----------|----------|----------|----------|-----------|----------
+| Ubu. RNN w/ MLP          | 0.566948 | 0.494518 | 0.664382 | 0.487805 | 0.683308  | ``mcqtypes=['multiple']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``rel_mode=None``
+|                          |±0.034849 |±0.031100 |±0.018810 |±0.027629 |±0.018656  |
+| Ubu. RNN w/ MLP          | 0.585362 | 0.498904 | 0.671692 | 0.483232 | 0.679465  | ``mcqtypes=['multiple']`` ``vocabt='ubuntu'`` ``pdim=1`` ``ptscorer=B.mlp_ptscorer`` ``dropout=0`` ``inp_e_dropout=0`` ``task1_conf={'ptscorer':B.dot_ptscorer, 'f_add_kw':False}`` ``opt='rmsprop'`` ``prescoring='termfreq'`` ``prescoring_weightsf='weights-anssel-termfreq-3368350fbcab42e4-bestval.h5'`` ``prescoring_input='bm25'`` ``f_add=['bm25']`` ``rel_mode=None`` ``f_add_S1=['bm25']``
+|                          |±0.029574 |±0.037292 |±0.020297 |±0.010663 |±0.006841  |
+
 
 Baselines
 ---------
